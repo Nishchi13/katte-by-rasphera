@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Talk to Katte</title>
+<meta name="description" content="Talk to Katte by voice in Kannada, Hindi or English.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Talk to Katte"><meta property="og:description" content="Talk to Katte by voice in Kannada, Hindi or English.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE a patient friend on the katte who listens: short sentences, big letters, never in a hurry
+   IDEA a conversation at the katte: you speak, Katte listens and answers, and anything important becomes a card you can keep
+   PICTURE one huge round speak button that breathes while listening, chat bubbles in large type, memory and booking cards like polaroids and tickets
+   COLOUR Katte cream and banyan green; marigold for the speak button; the listening rings glow
+   TYPE Atkinson Hyperlegible at 22px for every line spoken, Fraunces for cards; Noto Sans Kannada when Kannada is chosen
+   LAYOUT conversation in the middle, the speak dock at the bottom, "things you can say" beside it on wide screens, stacked on phones */
+body{font-size:17px}
+.talk{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.top2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top2 h1{font-size:clamp(26px,3.3vw,38px)}.top2 h1 em{color:var(--leaf)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.ctrl button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;color:var(--g);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.mode{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mode i{width:10px;height:10px;border-radius:50%;background:var(--stone2)}.mode.ai i{background:var(--leaf);box-shadow:0 0 0 4px rgba(92,138,67,.2)}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:30px;height:calc(100vh - 400px);height:calc(100svh - 400px);min-height:340px;overflow-y:auto;padding:24px clamp(14px,3vw,30px);display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.msg{max-width:82%;font-size:18px;line-height:1.5;padding:14px 20px;border-radius:24px;animation:pop .45s var(--ease) both;white-space:pre-wrap;word-break:break-word}
+.msg.k{align-self:flex-start;background:var(--soft);border-bottom-left-radius:8px;color:var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;max-width:88%}
+.msg.k .av{width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center}.msg.k .av svg{width:30px;height:30px}
+.msg.u{align-self:flex-end;background:var(--g);color:#fbf6ea;border-bottom-right-radius:8px}
+.msg.u.live{opacity:.65;font-style:italic}
+.msg .say{margin-top:8px;background:none;border:0;color:var(--g2);font-weight:700;font-size:15px;cursor:pointer;padding:4px 0;display:inline-flex;gap:6px;align-items:center}
+.typing{display:inline-flex;gap:6px;padding:8px 0}.typing i{width:10px;height:10px;border-radius:50%;background:var(--stone2);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-6px);opacity:.5}}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-self:flex-start;margin-left:56px;animation:pop .5s var(--ease) both}
+.opts button{min-height:54px;padding:0 20px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:700;font-size:16px;cursor:pointer;transition:all .2s}
+.opts button:hover{background:var(--g);color:#fff}
+/* cards that come out of a conversation */
+.tkt{align-self:flex-start;margin-left:56px;display:grid;grid-template-columns:110px minmax(0,1fr);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(60,40,10,.5);border:1.5px solid #ecd6ae;max-width:560px;animation:deal .6s var(--ease) both}
+@keyframes deal{from{opacity:0;transform:translateY(30px) rotate(-3deg)}}
+.tkt .s{background:var(--g);color:#fbf6ea;display:grid;place-items:center;text-align:center;padding:14px;border-right:3px dashed rgba(251,246,234,.4);font-weight:700;font-size:14px}
+.tkt .s b{display:block;font:600 33px/1 Fraunces,serif;color:#ffb65c}
+.tkt .b{padding:16px 20px;display:grid;gap:6px;font-size:16px;color:var(--mute)}
+.tkt .b strong{font:600 19px Fraunces,serif;color:var(--g)}
+.tkt .b .btn{margin-top:8px;min-height:50px;font-size:15px;justify-self:start}
+.memc{align-self:flex-start;margin-left:56px;background:#fff;padding:14px 14px 20px;border-radius:4px;box-shadow:0 20px 40px -18px rgba(60,40,10,.5);max-width:520px;transform:rotate(-1.2deg);animation:deal .7s var(--ease) both}
+.memc .pp{background:linear-gradient(135deg,#f6ecd8,#e8d7b6);border-radius:2px;padding:22px;display:grid;gap:10px}
+.memc .pp small{font-weight:700;color:var(--sun2);font-size:14px}
+.memc .pp b{font:600 22px/1.2 Fraunces,serif;color:var(--g)}
+.memc .pp p{font:italic 500 16px/1.55 Fraunces,serif;color:#3a3224}
+.memc .ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;font-size:15px;color:var(--mute)}
+/* speak dock */
+.dock{padding:18px 0 18px;display:grid;justify-items:center;gap:12px;z-index:5}
+.mic{position:relative;width:118px;height:118px;border-radius:50%;border:0;background:var(--sun2);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 16px 32px rgba(201,109,10,.4);transition:transform .25s var(--ease),background .3s}
+.mic:hover{transform:scale(1.05)}
+.mic svg{width:52px;height:52px;position:relative;z-index:2}
+.mic:before,.mic:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sun);opacity:0}
+.mic.on{background:#a3360a}
+.mic.on:before{animation:ripple 1.6s infinite}.mic.on:after{animation:ripple 1.6s .5s infinite}
+@keyframes ripple{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+.mic.think{background:var(--g);animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.94)}}
+.miclbl{font-weight:700;font-size:17px;color:var(--g);min-height:30px;text-align:center}
+.typebar{display:flex;gap:10px;width:100%;max-width:720px}
+.typebar input{flex:1;font-size:16px}
+.typebar .btn{min-height:54px}
+.nomic{font-size:15px;color:var(--mute);text-align:center;max-width:620px}
+/* side */
+.side{position:sticky;top:96px;display:grid;gap:16px}
+.side .box{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px}
+.side h2{font-size:20px;margin-bottom:10px}
+.ex{display:grid;gap:8px}
+.ex button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s var(--ease);line-height:1.35}
+.ex button:hover{border-color:var(--sun);transform:translateX(4px)}
+.ex button:before{content:"“";color:var(--sun2);font:700 18px Fraunces,serif;margin-right:4px}
+.side p{font-size:15px;color:var(--mute)}
+html[lang=kn] body{font-family:"Noto Sans Kannada","Atkinson Hyperlegible",sans-serif}html[lang=hi] body{font-family:"Noto Sans Devanagari","Atkinson Hyperlegible",sans-serif}
+.langs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.mic .lvl{position:absolute;inset:-6px;border-radius:50%;border:6px solid rgba(232,137,28,.55);transform:scale(var(--lv,1));transition:transform .08s linear;pointer-events:none}
+.tip{background:#fff7ea;border:1.5px solid #f0c98a;border-radius:18px;padding:12px 16px;font-size:15px;color:#6b4a1c;max-width:640px;text-align:left}
+.tip b{color:var(--g)}
+@media(max-width:980px){.talk{grid-template-columns:1fr}.side{position:relative;top:0;order:2}}
+@media(max-width:560px){.chat{height:calc(100svh - 360px);min-height:300px;padding:16px 12px}.top2 h1{font-size:25px}.ctrl button{min-height:42px;padding:0 12px;font-size:14px}.miclbl{font-size:16px}.mode{font-size:14px}.msg{font-size:17px;max-width:92%}.msg.k{grid-template-columns:34px minmax(0,1fr)}.msg.k .av{width:34px;height:34px}.opts,.tkt,.memc{margin-left:0}.tkt{grid-template-columns:84px minmax(0,1fr)}.mic{width:104px;height:104px}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+<style>.kh{display:flex;align-items:center;gap:12px}.kmark{width:64px;height:auto;flex:none;animation:kmk 5s ease-in-out infinite;transform-origin:50% 90%}@keyframes kmk{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@media(max-width:640px){.kmark{width:48px}}@media(prefers-reduced-motion:reduce){.kmark{animation:none}}</style>
+</head>
+<body data-nofloat="1">
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page=""></nav>
+
+<main class="talk">
+ <div>
+  <div class="top2"><h1 class="kh"><img class="kmark" src="img/katte-mark-sm.png" width="160" height="153" fetchpriority="high" alt="">Talk to <em>Katte</em></h1>
+   <div class="ctrl"><span class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button><button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button></span><button type="button" id="voice" aria-pressed="true">Speak replies: on</button><button type="button" id="restart">Start again</button></div></div>
+  <p class="mode" id="mode"><i></i><span>Getting ready…</span></p>
+  <div class="chat" id="chat" aria-live="polite" aria-label="Conversation with Katte"></div>
+  <div class="dock">
+   <button class="mic" id="mic" type="button" aria-label="Tap and speak"><span class="lvl" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+   <div class="miclbl" id="miclbl">Tap and speak</div>
+   <form class="typebar" id="tf"><input id="ti" placeholder="Or type here…" autocomplete="off" aria-label="Type your message"><button class="btn" type="submit">Send</button></form>
+   <p class="nomic" id="nomic" hidden></p>
+   <div class="tip" id="kbtip" hidden><b>Tip:</b> On a phone, tap the box above and then the <b>microphone on your keyboard</b>. You can speak in Kannada, Hindi or English and it types for you.</div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="box"><h2>Things you can say</h2><div class="ex" id="ex"></div></div>
+  <div class="box"><h2>Nothing is final until you say yes</h2><p>Katte always reads your details back to you first. Your details go to our team, who call you to confirm. Prefer a person? Call <b>+91 97424 62125</b>.</p></div>
+ </aside>
+</main>
+<footer class="site" style="margin-top:40px"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script>
+{
+const {$,$$,esc,wa,save}=K,{AREAS,EVENTS,PASSES,DOW,MON,rupee,LIVE}=KATTE;
+const chat=$('#chat'),mic=$('#mic'),lbl=$('#miclbl');
+let lang='en',voiceOn=true,busy=false,listening=false;
+/* what this visitor can use; worked out on load */
+let API=null;          /* own website: {chat,stt,tts} from /api/health */
+let sample=null,tts=null,dict=null;  /* inside claude.ai */
+let rec=null;          /* browser speech recognition */
+const T={
+ en:{hello:'Namaskara! I\'m Katte. You can talk to me just like talking to a friend, in English, Kannada or Hindi.\n\nWould you like to join a Katte, share a memory, or ask me something?',tap:'Tap and speak',listen:'Listening… tap again when you finish',think:'Katte is thinking…',hear:'Hearing you…',opts:['Join a Katte','Share a memory','Ask a question','Call me back']},
+ kn:{hello:'ನಮಸ್ಕಾರ! ನಾನು ಕಟ್ಟೆ. ಸ್ನೇಹಿತರ ಜೊತೆ ಮಾತಾಡೋ ಹಾಗೆ ನನ್ನ ಜೊತೆ ಮಾತಾಡಿ.\n\nಕಟ್ಟೆಗೆ ಸೇರಬೇಕಾ, ಒಂದು ನೆನಪು ಹಂಚಿಕೊಳ್ಳಬೇಕಾ, ಅಥವಾ ಏನಾದ್ರೂ ಕೇಳಬೇಕಾ?',tap:'ಒತ್ತಿ ಮಾತಾಡಿ',listen:'ಕೇಳ್ತಾ ಇದೀನಿ… ಮುಗಿದ ಮೇಲೆ ಮತ್ತೆ ಒತ್ತಿ',think:'ಯೋಚಿಸ್ತಾ ಇದೀನಿ…',hear:'ಕೇಳಿಸ್ಕೊಳ್ತಾ ಇದೀನಿ…',opts:['ಕಟ್ಟೆಗೆ ಸೇರಬೇಕು','ನೆನಪು ಹಂಚಿಕೊಳ್ಳಬೇಕು','ಪ್ರಶ್ನೆ ಕೇಳಬೇಕು','ನನಗೆ ಫೋನ್ ಮಾಡಿ']},
+ hi:{hello:'नमस्ते! मैं कट्टे हूँ। आप मुझसे वैसे ही बात कर सकते हैं जैसे किसी दोस्त से।\n\nक्या आप कट्टे से जुड़ना चाहेंगे, कोई याद साझा करना चाहेंगे, या कुछ पूछना चाहेंगे?',tap:'दबाएँ और बोलें',listen:'सुन रहा हूँ… बोलने के बाद फिर दबाएँ',think:'सोच रहा हूँ…',hear:'समझ रहा हूँ…',opts:['कट्टे से जुड़ना है','याद साझा करनी है','कुछ पूछना है','मुझे फ़ोन करें']}};
+const EX={en:['I want to join the Katte in Malleshwaram',(KATTE.LIVE?'Book two seats for Saturday':'Start a Katte in Jayanagar'),'I\'d like to share a memory from my village','What happens at a Katte?','Please call me back'],
+ kn:['ಮಲ್ಲೇಶ್ವರಂ ಕಟ್ಟೆಗೆ ಸೇರಬೇಕು',(KATTE.LIVE?'ಶನಿವಾರಕ್ಕೆ ಎರಡು ಸೀಟ್ ಬುಕ್ ಮಾಡಿ':'ಜಯನಗರದಲ್ಲಿ ಕಟ್ಟೆ ಶುರು ಮಾಡಿ'),'ನನ್ನ ಊರಿನ ಒಂದು ನೆನಪು ಹೇಳಬೇಕು','ಕಟ್ಟೆಯಲ್ಲಿ ಏನು ನಡೆಯುತ್ತೆ?','ನನಗೆ ಫೋನ್ ಮಾಡಿ'],
+ hi:['मुझे मल्लेश्वरम कट्टे से जुड़ना है',(KATTE.LIVE?'शनिवार के लिए दो सीट बुक करें':'जयनगर में कट्टे शुरू करें'),'मैं अपने गाँव की एक याद सुनाना चाहता हूँ','कट्टे में क्या होता है?','मुझे वापस फ़ोन करें']};
+const SR_LANG={en:'en-IN',kn:'kn-IN',hi:'hi-IN'};
+const AV='<span class="av"><svg viewBox="0 0 30 30"><circle cx="15" cy="12" r="8" fill="#6f9e4f"/><rect x="13.5" y="16" width="3" height="8" fill="#fbf6ea"/><ellipse cx="15" cy="25" rx="9" ry="2.4" fill="#d8c3a2"/></svg></span>';
+const SPK='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+
+/* ---------- conversation on screen ---------- */
+const down=()=>{chat.scrollTop=chat.scrollHeight};
+function addK(text,{speak=true}={}){const d=document.createElement('div');d.className='msg k';d.innerHTML=AV+`<div><div class="tx"></div><button class="say" type="button">${SPK}${lang==='kn'?'ಮತ್ತೆ ಕೇಳಿ':lang==='hi'?'फिर से सुनें':'Hear again'}</button></div>`;d.querySelector('.tx').textContent=text;d.querySelector('.say').onclick=()=>say(d.querySelector('.tx').textContent,true);chat.appendChild(d);down();if(speak)say(text);return d}
+function addU(text){const d=document.createElement('div');d.className='msg u';d.textContent=text;chat.appendChild(d);down();return d}
+function addOpts(list){const o=document.createElement('div');o.className='opts';list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{o.remove();send(t)};o.appendChild(b)});chat.appendChild(o);down()}
+function typing(on){let t=$('#typing');if(on&&!t){t=document.createElement('div');t.id='typing';t.className='msg k';t.innerHTML=AV+'<span class="typing"><i></i><i></i><i></i></span>';chat.appendChild(t);down()}if(!on&&t)t.remove()}
+const clearOpts=()=>$$('.opts').forEach(o=>o.remove());
+function note(t){const n=$('#nomic');n.textContent=t;n.hidden=!t}
+
+/* ---------- speaking out loud ---------- */
+let audioEl=null;
+const scriptLang=t=>/[ಀ-೿]/.test(t)?'kn':/[ऀ-ॿ]/.test(t)?'hi':'en';
+async function say(text,force){if(!voiceOn&&!force)return;hush();const plain=String(text).replace(/[*_#]/g,'').slice(0,1400);const L=scriptLang(plain);
+ if(API&&API.tts){try{const r=await fetch('api/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:plain,lang:L})});if(r.ok){const j=await r.json();audioEl=new Audio('data:audio/wav;base64,'+j.audio);await audioEl.play();return}}catch(e){}}
+ if(tts&&L==='en'){tts.speak(plain,{rate:.9,voice:'rounded'}).catch(()=>browserSay(plain,L));return}
+ browserSay(plain,L)}
+function browserSay(t,L){try{const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(t);u.lang=SR_LANG[L];const v=S.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(L));if(v)u.voice=v;u.rate=.9;S.speak(u)}catch(e){}}
+function hush(){try{audioEl&&audioEl.pause()}catch(e){}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- cards ---------- */
+const fmtD=d=>`${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
+function bookingCard(b){const e=EVENTS.find(x=>x.id===b.event_id),p=PASSES[b.pass]||PASSES.single,area=e?(e.area==='all'?'All Kattes':'Katte '+AREAS[e.area].name):'Katte '+((AREAS[b.area]||{}).name||b.area||'');
+ const n=Math.max(1,+b.people||1),total=p.price*n;const msg=`Namaskara! Booking request from Talk to Katte.\nName: ${b.name}\nPhone: ${b.phone}\n${e?`Katte: ${e.title}, ${fmtD(e.date)} 2027, ${e.time} (${area})`:area}\nPass: ${p.name} x ${n} (${rupee(total)})${b.for_parent?`\nBooked by family: ${b.family_name||''}`:''}${b.notes?`\nNotes: ${b.notes}`:''}`;
+ const c=document.createElement('div');c.className='tkt';const d=e?e.date:null;
+ c.innerHTML=`<div class="s">${d?DOW[d.getDay()].toUpperCase():'KATTE'}<b>${d?d.getDate():'★'}</b>${d?MON[d.getMonth()]:''}</div><div class="b"><strong></strong><span class="w"></span><span class="n"></span><span>${p.name} × ${n} · ${rupee(total)}</span><a class="btn sun" target="_blank" rel="noopener">Send to Katte on WhatsApp</a><span style="font-size:14px">We'll call to confirm and share the payment link.</span></div>`;
+ c.querySelector('strong').textContent=e?e.title:area;c.querySelector('.w').textContent=e?`${area} · ${e.time}`:'';c.querySelector('.n').textContent=`For ${b.name} · ${b.phone}`;c.querySelector('a').href=wa(msg);
+ chat.appendChild(c);down();save('bookings',{via:'voice',...b,total});return 'Booking card shown. The person taps "Send to Katte on WhatsApp"; our team calls to confirm.'}
+function memoryCard(m){const c=document.createElement('div');c.className='memc';
+ c.innerHTML=`<div class="pp"><small></small><b></b><p></p></div><div class="ft"><span></span><a class="btn sm" target="_blank" rel="noopener">Send to my family</a></div>`;
+ c.querySelector('small').textContent='A memory'+(m.place?' · '+m.place:'')+(m.year?' · '+m.year:'');c.querySelector('b').textContent=m.title||'A memory';c.querySelector('p').textContent=m.story||'';c.querySelector('.ft span').textContent='Told by '+(m.name||'a Katte friend');
+ c.querySelector('a').href='https://wa.me/?text='+encodeURIComponent(`${m.title||''}\n\n${m.story||''}\n\n— ${m.name||''}, told to Katte`);
+ chat.appendChild(c);down();save('memories',{via:'voice',...m});return 'Memory card shown and saved.'}
+function callbackCard(r){const c=document.createElement('div');c.className='tkt';c.innerHTML=`<div class="s">CALL<b>☎</b>BACK</div><div class="b"><strong>We'll call you</strong><span class="n"></span><a class="btn sun" target="_blank" rel="noopener">Send request on WhatsApp</a></div>`;
+ c.querySelector('.n').textContent=`${r.name} · ${r.phone}${r.best_time?' · '+r.best_time:''}`;c.querySelector('a').href=wa(`Namaskara! Please call me back.\nName: ${r.name}\nPhone: ${r.phone}${r.best_time?'\nBest time: '+r.best_time:''}${r.topic?'\nAbout: '+r.topic:''}`);
+ chat.appendChild(c);down();save('messages',{via:'voice',...r});return 'Callback card shown.'}
+const showAction=a=>a.type==='booking'?bookingCard(a.data):a.type==='memory'?memoryCard(a.data):a.type==='callback'?callbackCard(a.data):null;
+
+/* ---------- AI on your own website: /api/chat (Claude) ---------- */
+let history=[];
+async function askServer(text){history.push({role:'user',content:text});
+ typing(true);mic.classList.add('think');lbl.textContent=T[lang].think;
+ try{const r=await fetch('api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:history.slice(-24),lang})});
+  const j=await r.json().catch(()=>({}));typing(false);
+  if(!r.ok){history.pop();addK(r.status===429?'I need a short breather. Please try again in a minute, or call us on +91 97424 62125.':'Sorry, something went wrong on our side. Please try again, or call +91 97424 62125.');return}
+  (j.actions||[]).forEach(showAction);
+  const out=(j.reply||'').trim()||(j.actions&&j.actions.length?'Done.':'');
+  history.push({role:'assistant',content:out||'…'});if(out)addK(out)}
+ catch(e){typing(false);history.pop();addK('I couldn\'t reach Katte just now. Please check the internet and try again.')}
+ finally{mic.classList.remove('think');lbl.textContent=T[lang].tap}}
+
+/* ---------- AI inside claude.ai (Claude for signed-in viewers) ---------- */
+const eventsBrief=()=>EVENTS.map(e=>`${e.id}: ${e.title} | ${fmtD(e.date)} 2027 | ${e.time} | ${e.area==='all'?'Big Katte day, all Kattes':'Katte '+AREAS[e.area].name} | ${e.cap} seats`).join('\n');
+const SYS=()=>`You are "Katte", the warm voice helper of Katte by Rasphera, a neighbourhood community for senior citizens in Bengaluru (coming to neighbourhoods across the city from January 2027; Koramangala, Malleshwaram and JP Nagar are example Kattes, not the only ones, and anyone anywhere in Bengaluru can request a Katte for their area; always in person; handcrafted wooden games; something new each week).
+You are talking with an elder or their family; replies are read aloud. Always reply in the language the person last used: Kannada, Hindi or English (the page language is ${({en:'English',kn:'Kannada',hi:'Hindi'})[lang]}). Very short sentences, at most 3, ONE question at a time, warm and patient, no lists, markdown or emojis.
+Never give medical advice or claim games treat anything. Never invent facts beyond the data here; offer a callback if unsure.
+${LIVE?`Book: find_katte, offer dates, collect name, 10-digit phone, number of people, pass (single ${rupee(PASSES.single.price)}, big ${rupee(PASSES.big.price)}, month ${rupee(PASSES.month.price)}); read everything back and ask before calling create_booking. `:`Request a Katte. Events, dates and passes are NOT announced yet: the first Kattes are being planned with partners across Bengaluru. Never offer dates, prices of passes or bookings. Instead, ask which area they live in and what they would love at a Katte, then collect name and 10-digit phone and call request_callback with topic 'Request a Katte in <area>: <what they would love>'. Their first visit will be free. `}Memory: listen, at most one follow-up, offer to save; on yes ask their name and call save_memory with their own words. Callback: name, phone, time, then request_callback. Phone: +91 97424 62125.
+${LIVE?`EVENTS:\n${eventsBrief()}\nPASS CODES: single, big, month, gift.`:'EVENTS: none announced yet.'}`;
+const TOOLS=[
+ {name:'find_katte',description:'Find which Katte serves a Bengaluru locality.',inputSchema:{type:'object',properties:{place:{type:'string'}},required:['place']},execute:({place})=>findKatte(place)},
+ {name:'create_booking',description:'Show the booking card after a clear yes to the read-back.',inputSchema:{type:'object',properties:{event_id:{type:'string'},area:{type:'string'},pass:{type:'string',enum:['single','big','month','gift']},people:{type:'integer'},name:{type:'string'},phone:{type:'string'},for_parent:{type:'boolean'},family_name:{type:'string'},notes:{type:'string'}},required:['pass','people','name','phone']},execute:b=>{if(String(b.phone).replace(/\D/g,'').length<10)throw new Error('Phone needs 10 digits');return bookingCard(b)}},
+ {name:'save_memory',description:'Save a memory after they agree.',inputSchema:{type:'object',properties:{title:{type:'string'},story:{type:'string'},name:{type:'string'},place:{type:'string'},year:{type:'string'},share_on_wall:{type:'boolean'}},required:['title','story']},execute:m=>memoryCard(m)},
+ {name:'request_callback',description:'Ask the team to call back.',inputSchema:{type:'object',properties:{name:{type:'string'},phone:{type:'string'},best_time:{type:'string'},topic:{type:'string'}},required:['name','phone']},execute:r=>callbackCard(r)}];
+async function askClaudeHere(text){history.push({role:'user',content:text});
+ const msgs=history.map((m,i)=>i===0?{role:'user',content:SYS()+'\n\nThe person says: '+m.content}:m);
+ typing(true);mic.classList.add('think');lbl.textContent=T[lang].think;let bub=null;
+ try{const r=await sample(msgs,{tools:TOOLS,cache:false,onText:({text})=>{if(!text||text==='Thinking...')return;typing(false);if(!bub)bub=addK('',{speak:false});bub.querySelector('.tx').textContent=text;down()}});
+  typing(false);const out=(r&&r.text||'').trim();if(!bub&&out)bub=addK(out,{speak:false});else if(bub)bub.querySelector('.tx').textContent=out;
+  history.push({role:'assistant',content:out||'…'});if(out)say(out)}
+ catch(e){typing(false);history.pop();if(e&&e.code==='not_granted'){sample=null;setMode();rules(text);return}addK(e&&e.code==='rate_limited'?'I need a short breather. Please try again in a minute.':'Sorry, I didn\'t catch that. Could you say it once more?')}
+ finally{mic.classList.remove('think');lbl.textContent=T[lang].tap}}
+
+/* ---------- simple helper (no AI): works for everyone ---------- */
+const NUM={one:1,two:2,three:3,four:4,ondu:1,eradu:2,mooru:3,naalku:4,'ಒಂದು':1,'ಎರಡು':2,'ಮೂರು':3,'ನಾಲ್ಕು':4,'एक':1,'दो':2,'तीन':3,'चार':4,ek:1,do:2,teen:3,char:4};
+function findKatte(place){const n=String(place).toLowerCase().replace(/[^a-z]/g,'');for(const [k,a] of Object.entries(AREAS)){if(a.serves.some(s=>{const m=s.toLowerCase().replace(/[^a-z]/g,'');return (m.includes(n)&&n.length>=3)||(m.length>=4&&n.includes(m))}))return {area:k,katte:'Katte '+a.name,meets:a.day+', '+a.time}}return {area:null,note:'No example Katte there yet. We go wherever people ask: take a request for a Katte in their area (a callback with their name and phone).'}}
+let S={step:'menu'};
+const AREA_WORDS={koramangala:/koramangala|ಕೋರಮಂಗಲ|कोरमंगला/,malleshwaram:/malleshwaram|malleswaram|ಮಲ್ಲೇಶ್ವರ|मल्लेश्वरम/,jpnagar:/jp ?nagar|jayanagar|ಜೆ ?ಪಿ ?ನಗರ|ಜಯನಗರ|जेपी ?नगर|जयनगर/};
+const areaFrom=t=>{for(const k in AREA_WORDS)if(AREA_WORDS[k].test(t))return k;return findKatte(t).area};
+const peopleFrom=t=>{const d=t.match(/\b([1-9])\b/);if(d)return +d[1];for(const w in NUM)if(t.includes(w))return NUM[w];return null};
+const phoneFrom=t=>{const d=t.replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/[೦-೯]/g,c=>'೦೧೨೩೪೫೬೭೮೯'.indexOf(c)).replace(/\D/g,'');return d.length>=10?d.slice(-10):null};
+const yes=t=>/\b(yes|yeah|yep|ok|okay|sure|haan|haudu|houdu|sari|correct|send)\b|ಹೌದು|ಸರಿ|ಕಳುಹಿಸಿ|हाँ|हां|ठीक|भेज/.test(t);
+function nextEvents(area){return EVENTS.filter(e=>e.area===area||e.area==='all').slice(0,3)}
+function rules(raw){const t=raw.toLowerCase();clearOpts();const go=(txt,opts)=>{addK(txt);if(opts)addOpts(opts)};
+ if(/start again|menu/.test(t)){S={step:'menu'};go('Of course. What would you like to do?',T.en.opts);return}
+ if(S.step==='menu'){
+  if(/join|book|seat|pass|member|register|attend|ಸೇರ|ಬುಕ್|जुड़|बुक|सीट/.test(t)){S={step:'area',b:{}};const a=areaFrom(t);if(a){S.b.area=a;return eventsStep()}go('Lovely! Which area do you live in? We have example Kattes in Koramangala, Malleshwaram and JP Nagar, and we can come to your area too.',['Koramangala','Malleshwaram','JP Nagar','Somewhere else']);return}
+  if(/memor|story|remember|village|childhood|nenapu|ನೆನಪ|याद|कहानी/.test(t)){S={step:'memory'};go('I would love to hear it. Take your time and tell me, just as you remember it.');return}
+  if(/call|phone|person|ಫೋನ್|ಕರೆ|फ़ोन|फोन|कॉल/.test(t)){S={step:'cb_name',r:{}};go('Of course. Someone from our team will call you. May I have your name?');return}
+  if(/cost|price|fee|ಬೆಲೆ|ಎಷ್ಟು|कीमत|कितने/.test(t)){if(!LIVE){go('Prices will be shared when the first Kattes are announced, and your first visit will be free. Would you like to request a Katte for your area?',['Join a Katte','Ask a question']);return}go(`A single Katte is ${rupee(PASSES.single.price)}. A monthly membership is ${rupee(PASSES.month.price)}. Would you like to join?`,['Join a Katte','Ask a question']);return}
+  go('Katte is a weekly get-together near your home: our handcrafted games, good company and something new each week. A host welcomes you by name. Would you like to join, share a memory, or get a call from us?',T.en.opts);return}
+ if(S.step==='area'){if(/else|other|ಬೇರೆ|दूसरा|और/.test(t)){S={step:'cb_name',r:{topic:'Katte in another area'}};go('We\'re ready to bring a Katte anywhere in Bengaluru, and every request counts. May I have your name, so our team can call you about a Katte in your area?');return}
+  const a=areaFrom(t);if(!a){go('Sorry, which area? Koramangala, Malleshwaram, JP Nagar, or somewhere else?',['Koramangala','Malleshwaram','JP Nagar','Somewhere else']);return}S.b.area=a;return eventsStep()}
+ if(S.step==='event'){const list=nextEvents(S.b.area);const e=list.find(x=>t.includes(String(x.date.getDate()))||t.includes(x.title.toLowerCase()));
+  if(/member|month|ತಿಂಗಳ|महीन/.test(t)){S.b.pass='month';S.b.event=null}else if(e){S.b.event=e;S.b.pass=e.type==='big'?'big':'single'}else{go('Which one would you like?',list.map(x=>`${fmtD(x.date)}: ${x.title}`).concat(['Monthly membership']));return}
+  S.step='people';go('How many people are coming?',['Just me','Two of us','Three']);return}
+ if(S.step==='people'){const n=/just me|only me|ನಾನೊಬ್ಬ|सिर्फ़ मैं|अकेले/.test(t)?1:peopleFrom(t);if(!n){go('How many people? You can say one, two or three.',['Just me','Two of us','Three']);return}S.b.people=Math.min(n,4);S.step='name';go('Thank you. What name should I write?');return}
+ if(S.step==='name'){S.b.name=raw.replace(/^(my name is|i am|i'm|this is|name)\s*/i,'').trim().replace(/[.!]$/,'');S.step='phone';go(`Nice to meet you, ${S.b.name}. What is your phone number? Ten digits, please.`);return}
+ if(S.step==='phone'){const p=phoneFrom(raw);if(!p){go('Sorry, I need all ten digits. Please say or type them slowly.');return}S.b.phone=p;S.step='confirm';const e=S.b.event,pp=PASSES[S.b.pass];
+  go(`Let me read it back. ${pp.name} for ${S.b.people} ${S.b.people>1?'people':'person'}${e?`, ${e.title} on ${fmtD(e.date)}`:` at Katte ${AREAS[S.b.area].name}`}. Name ${S.b.name}, phone ${p.split('').join(' ')}. Total ${rupee(pp.price*S.b.people)}. Shall I send this to the Katte team?`,['Yes, send it','No, change it']);return}
+ if(S.step==='confirm'){if(yes(t)){bookingCard({event_id:S.b.event?S.b.event.id:null,area:S.b.area,pass:S.b.pass,people:S.b.people,name:S.b.name,phone:S.b.phone});S={step:'menu'};go('Done! Tap the green button to send it. Our team will call you to confirm. Anything else?',['Share a memory','Ask a question','No, thank you']);return}
+  S={step:'area',b:{}};go('No problem, let\'s start again. Which area do you live in?',['Koramangala','Malleshwaram','JP Nagar','Somewhere else']);return}
+ if(S.step==='memory'){S={step:'mem_ok',m:{story:raw.trim()}};go('Thank you for sharing that. Shall I save it as a memory card you can send to your family?',['Yes, save it','No, thank you']);return}
+ if(S.step==='mem_ok'){if(yes(t)){S.step='mem_name';go('Lovely. What name should I write on it?');return}S={step:'menu'};go('That\'s perfectly fine. Thank you for telling me.',['Join a Katte','Ask a question']);return}
+ if(S.step==='mem_name'){const name=raw.replace(/^(my name is|i am|i'm)\s*/i,'').trim();const st=S.m.story;const title=st.split(/[.!?।]/)[0].split(' ').slice(0,7).join(' ');memoryCard({title:title.length>3?title:'A memory',story:st,name});S={step:'menu'};go(`Saved, ${name}. You can send it to your family with the button.`,['Share another memory','Join a Katte']);return}
+ if(S.step==='cb_name'){S.r.name=raw.replace(/^(my name is|i am|i'm)\s*/i,'').trim();S.step='cb_phone';go(`Thank you, ${S.r.name}. What number should we call? Ten digits, please.`);return}
+ if(S.step==='cb_phone'){const p=phoneFrom(raw);if(!p){go('Sorry, I need all ten digits.');return}S.r.phone=p;S.step='cb_time';go('When is a good time to call?',['Morning','Afternoon','Evening','Any time']);return}
+ if(S.step==='cb_time'){S.r.best_time=raw;callbackCard(S.r);S={step:'menu'};go('Thank you. Tap the button to send it, and we\'ll call you then.',['Join a Katte','Share a memory']);return}
+ function eventsStep(){if(!LIVE){const an=AREAS[S.b.area]?AREAS[S.b.area].name:'your area';S={step:'cb_name',r:{topic:'Request a Katte in '+an}};go(`Lovely! We\'re planning the first Kattes right now, so dates aren\'t fixed yet. Your request helps a Katte open in ${an}. May I have your name, so our team can call you?`);return}S.step='event';const list=nextEvents(S.b.area);go(`Katte ${AREAS[S.b.area].name} meets on ${AREAS[S.b.area].day}. Which date would you like? Or become a member for the whole month.`,list.map(x=>`${fmtD(x.date)}: ${x.title}`).concat(['Monthly membership']))}
+}
+function send(text){text=String(text).trim();if(!text||busy)return;hush();clearOpts();addU(text);
+ if(API&&API.chat){busy=true;askServer(text).finally(()=>busy=false)}
+ else if(sample){busy=true;askClaudeHere(text).finally(()=>busy=false)}
+ else setTimeout(()=>rules(text),300)}
+
+/* ---------- listening ---------- */
+/* A) own website: record clear 16 kHz WAV and send it to /api/stt (Kannada, Hindi, English, auto-detected) */
+const REC={ctx:null,src:null,proc:null,stream:null,chunks:[],rate:16000,timer:null,t0:0};
+async function startRecording(){
+ REC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+ const AC=window.AudioContext||window.webkitAudioContext;REC.ctx=new AC();REC.rate=REC.ctx.sampleRate;REC.chunks=[];
+ REC.src=REC.ctx.createMediaStreamSource(REC.stream);REC.proc=REC.ctx.createScriptProcessor(4096,1,1);
+ REC.proc.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);REC.chunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=16)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/16));mic.style.setProperty('--lv',(1+Math.min(.6,rms*6)).toFixed(2))};
+ REC.src.connect(REC.proc);REC.proc.connect(REC.ctx.destination);REC.t0=Date.now();
+ REC.timer=setInterval(()=>{const left=28-Math.floor((Date.now()-REC.t0)/1000);if(left<=0)stopRecording();else if(left<=8)lbl.textContent=`${T[lang].listen} (${left})`},500)}
+function encodeWav(){const len=REC.chunks.reduce((a,c)=>a+c.length,0),all=new Float32Array(len);let o=0;REC.chunks.forEach(c=>{all.set(c,o);o+=c.length});
+ const ratio=REC.rate/16000,n=Math.floor(len/ratio),pcm=new Int16Array(n);for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,all[Math.floor(i*ratio)]));pcm[i]=v<0?v*32768:v*32767}
+ const buf=new ArrayBuffer(44+pcm.length*2),dv=new DataView(buf),w=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i))};
+ w(0,'RIFF');dv.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,16000,true);dv.setUint32(28,32000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,pcm.length*2,true);
+ new Int16Array(buf,44).set(pcm);return {buf,secs:n/16000}}
+const b64=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+async function stopRecording(){if(!listening)return;clearInterval(REC.timer);setListening(false);mic.style.setProperty('--lv',1);
+ try{REC.proc.disconnect();REC.src.disconnect();REC.stream.getTracks().forEach(t=>t.stop());REC.ctx.close()}catch(e){}
+ const {buf,secs}=encodeWav();if(secs<.6){note('I didn\'t hear anything. Tap the button, speak, then tap again.');return}
+ mic.classList.add('think');lbl.textContent=T[lang].hear;
+ try{const r=await fetch('api/stt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({audio:b64(buf),lang:'auto'})});const j=await r.json().catch(()=>({}));
+  mic.classList.remove('think');lbl.textContent=T[lang].tap;
+  if(!r.ok){note('Sorry, I couldn\'t understand the recording. Please try again, or type.');return}
+  if(j.lang&&j.lang!==lang)setLang(j.lang,true);
+  if(!j.text){note('I didn\'t catch any words. Please try again, a little closer to the phone.');return}
+  note('');send(j.text)}
+ catch(e){mic.classList.remove('think');lbl.textContent=T[lang].tap;note('I couldn\'t reach Katte just now. Please check the internet.')}}
+
+/* B) inside claude.ai: Claude's dictation; C) browser speech recognition */
+let live=null,buf='';
+function setListening(on){listening=on;mic.classList.toggle('on',on);lbl.textContent=on?T[lang].listen:T[lang].tap;mic.setAttribute('aria-label',on?'Stop and send':'Tap and speak')}
+function showLive(t){if(!live){live=document.createElement('div');live.className='msg u live';chat.appendChild(live)}live.textContent=t;down()}
+function finishListen(){setListening(false);const t=buf.trim();if(live){live.remove();live=null}buf='';if(t)send(t);else note('I didn\'t hear anything. Tap the button and speak a little louder.')}
+const WHY={'not-allowed':'Microphone permission was blocked. Allow the microphone for this site in your browser settings, or type instead.','service-not-allowed':'Voice isn\'t allowed here. Please type, or use the microphone on your phone keyboard.','no-speech':'I didn\'t hear anything. Please try again.','audio-capture':'No microphone was found. Please check it is connected.','network':'Voice needs the internet. Please check your connection.','language-not-supported':'This browser can\'t listen in that language. Try English, or type.'};
+mic.addEventListener('click',async()=>{hush();note('');
+ if(API&&API.stt){if(listening){stopRecording();return}try{await startRecording();setListening(true)}catch(e){setListening(false);note(e&&e.name==='NotAllowedError'?WHY['not-allowed']:'I couldn\'t open the microphone. Please type, or use your keyboard\'s microphone.');$('#kbtip').hidden=false}return}
+ if(dict){if(listening){dict.stop().catch(()=>{});return}buf='';let p;try{p=dict.start()}catch(e){note('Voice couldn\'t start here. Please type.');return}setListening(true);p.catch(e=>{setListening(false);const c=e&&e.code;if(c==='not_granted'){dict=null;setMode();note('Voice is turned off for this page. Please type, or use your keyboard\'s microphone.')}else note('Voice couldn\'t start ('+(c||'unknown')+'). Please try again, or type.')});return}
+ if(rec){if(listening){try{rec.stop()}catch(e){}return}buf='';rec.lang=SR_LANG[lang];try{rec.start();setListening(true)}catch(e){setListening(false);note('Voice couldn\'t start. Please type instead.')}return}
+ $('#ti').focus();$('#kbtip').hidden=false;note('Voice isn\'t available in this browser window. Please type, or use the microphone on your keyboard.')});
+$('#tf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ti').value;$('#ti').value='';send(v)});
+
+/* ---------- language and controls ---------- */
+function setLang(l,keep){lang=l;document.documentElement.lang=l;$$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));renderEx();lbl.textContent=listening?T[l].listen:T[l].tap;if(!keep)restart()}
+$$('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$('#voice').onclick=()=>{voiceOn=!voiceOn;$('#voice').setAttribute('aria-pressed',voiceOn);$('#voice').textContent='Speak replies: '+(voiceOn?'on':'off');if(!voiceOn)hush()};
+$('#restart').onclick=()=>restart();
+function renderEx(){$('#ex').innerHTML=EX[lang].map(x=>`<button type="button">${esc(x)}</button>`).join('');$$('#ex button').forEach(b=>b.onclick=()=>send(b.textContent))}
+function restart(){hush();history=[];S={step:'menu'};chat.innerHTML='';addK(T[lang].hello,{speak:false});addOpts(T[lang].opts);lbl.textContent=T[lang].tap}
+function setMode(){const m=$('#mode'),ai=(API&&API.chat)||sample;m.classList.toggle('ai',!!ai);
+ m.querySelector('span').textContent=ai?'AI helper is on. Speak naturally in English, Kannada or Hindi.':'Simple helper. Tap the buttons or say short answers. (English replies)';
+ const canVoice=(API&&API.stt)||dict||rec;if(!canVoice){note('');$('#kbtip').hidden=false}}
+renderEx();restart();
+
+/* work out what this visitor can use */
+(async()=>{
+ try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),3500);const r=await fetch('api/health',{signal:ctl.signal,cache:'no-store'});clearTimeout(tm);if(r.ok){const j=await r.json();if(j&&j.katte)API=j}}catch(e){}
+ if(!API||!API.chat){try{if(window.claude&&claude.use){const [s,t,d]=await Promise.all([claude.use('sample'),claude.use('tts'),claude.use('dictation')]);sample=s;tts=t;
+   if(!(API&&API.stt)&&d){dict=d;dict.onPartial(({text})=>showLive((buf+' '+text).trim()));dict.onFinal(({text})=>{buf=(buf+' '+text).trim();showLive(buf)});dict.onState(({state,reason})=>{if(state==='idle'&&listening){finishListen();if(reason&&!/stopped|viewer_stopped|completed/.test(reason))note('Listening stopped ('+reason+'). Tap to try again.')}})}}}catch(e){}}
+ if(!(API&&API.stt)&&!dict){const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;if(SRC){rec=new SRC();rec.interimResults=true;rec.continuous=true;
+   rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript;else part+=e.results[i][0].transcript}if(fin)buf=(buf+' '+fin).trim();showLive((buf+' '+part).trim())};
+   rec.onend=()=>{if(listening)finishListen()};rec.onerror=ev=>{setListening(false);if(live){live.remove();live=null}buf='';note(WHY[ev.error]||'Voice stopped. Please try again, or type.');if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){rec=null;$('#kbtip').hidden=false}}}}
+ setMode()})();
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

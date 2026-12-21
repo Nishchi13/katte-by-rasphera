@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Katte for Families</title>
+<meta name="description" content="How Katte helps families and caregivers keep their elders happy, connected and cared for.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Katte for Families"><meta property="og:description" content="How Katte helps families and caregivers keep their elders happy, connected and cared for.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE gratitude first: a thank-you to the people who look after their parents, then practical tools that keep them close
+   IDEA the family noticeboard by the phone: a postcard, a note about Amma, a WhatsApp from Katte
+   PICTURE the katte at dusk with a phone glowing beside it; live postcard and welcome-card previews you build as you type
+   COLOUR Katte cream and banyan green; marigold for the postcard stamp and the moments that matter
+   TYPE Fraunces for headings and the postcard, Atkinson Hyperlegible for reading
+   LAYOUT thank-you, how we keep you close, two tools with live previews, caregivers' circle, questions; stacked on phones */
+.thanks{max-width:900px;margin:0 auto;text-align:center}
+.thanks p.big{font:600 clamp(21px,2.8vw,34px)/1.3 Fraunces,serif;color:#fbf6ea}
+.thanks p.big em{color:#ffb65c}
+.thanks .sign{margin-top:22px;color:#cfe0c2;font-size:16px}
+.close{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.close:before{content:"";position:absolute;left:8%;right:8%;top:38px;border-top:3px dashed var(--stone)}
+.cl{position:relative;text-align:center;padding:0 6px}
+.cl .dot{width:78px;height:78px;border-radius:50%;background:var(--paper);border:3px solid var(--stone);display:grid;place-items:center;margin:0 auto 14px;transition:transform .5s var(--ease),border-color .4s,background .4s}
+.cl .dot svg{width:36px;height:36px}
+.cl.shown .dot{animation:lit .8s var(--ease) both;animation-delay:calc(var(--i)*.25s)}
+@keyframes lit{50%{transform:scale(1.15);border-color:var(--sun);background:#fff4e2}}
+.cl b{display:block;font:600 18px Fraunces,serif;color:var(--g)}.cl p{color:var(--mute);font-size:15px;margin-top:6px}
+.tool{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.preview{position:sticky;top:110px}
+.chips.sm span{min-height:42px;font-size:14px;padding:0 14px}
+.welcome{background:#fffdf8;border-radius:24px;border:1.5px solid var(--line);box-shadow:0 30px 60px -30px rgba(60,40,10,.45);overflow:hidden}
+.welcome .top{background:var(--g);color:#fbf6ea;padding:18px 22px;display:flex;align-items:center;gap:14px}
+.welcome .av{width:62px;height:62px;border-radius:50%;background:#ffb65c;display:grid;place-items:center;font:600 23px Fraunces,serif;color:#3a2400;flex:none;transition:transform .4s var(--ease)}
+.welcome .top b{font:600 22px Fraunces,serif;display:block}.welcome .top small{color:#cfe0c2;font-size:14px}
+.welcome .bd{padding:20px 22px;display:grid;gap:12px;font-size:15px}
+.welcome .bd>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.welcome .bd svg{width:24px;height:24px;margin-top:2px}
+.welcome .bd .tagl{display:flex;flex-wrap:wrap;gap:6px}.welcome .bd .tagl span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;color:var(--g);animation:pop .4s var(--ease)}
+.welcome .ft{padding:12px 22px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.post{aspect-ratio:3/2;background:#fffaf0;border-radius:10px;box-shadow:0 30px 60px -24px rgba(60,40,10,.5),0 0 0 1px #eadfc8 inset;position:relative;padding:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px;transform:rotate(-1.5deg);transition:transform .6s var(--ease)}
+.post:hover{transform:rotate(0) scale(1.02)}
+.post .msg{font:italic 600 clamp(14px,1.4vw,17px)/1.45 Fraunces,serif;color:#2a2418;border-right:1.5px solid #e2d5bb;padding-right:16px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.post .msg .from{display:block;margin-top:10px;font-style:normal;color:var(--sun2);font-size:15px}
+.post .addr{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;font-size:15px;color:#5a503c}
+.post .addr span{border-bottom:1.5px solid #e2d5bb;padding-bottom:4px;min-height:28px}
+.post .stamp{position:absolute;right:18px;top:16px;width:74px;height:88px;background:var(--g);border:4px dotted #fffaf0;outline:2px solid var(--g);display:grid;place-items:center}
+.post .stamp svg{width:56px;height:56px}
+.post .pm{position:absolute;right:76px;top:56px;width:84px;height:84px;border:2.5px solid rgba(201,109,10,.55);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 11px "Atkinson Hyperlegible";color:rgba(201,109,10,.8);transform:rotate(-14deg);line-height:1.2}
+.circle{max-width:1000px;margin:0 auto;background:var(--paper);border:1.5px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.circle .cup svg{width:130px;height:130px}
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:16px;color:var(--g)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--sun2);font-size:20px;flex:none;transition:transform .4s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding-bottom:18px;font-size:16px}
+@media(max-width:900px){.close{grid-template-columns:1fr 1fr;row-gap:30px}.close:before{display:none}.tool{grid-template-columns:1fr}.preview{position:relative;top:0;order:-1}}
+@media(max-width:560px){.close{grid-template-columns:1fr}.post{grid-template-columns:1fr;aspect-ratio:auto}.post .msg{border:0;padding:0 70px 0 0;min-height:140px}.post .pm{display:none}.circle{grid-template-columns:1fr;text-align:center}.circle .cup{justify-self:center}}
+@media(max-width:860px){.chatb{width:62%!important;top:auto!important;bottom:12px!important;right:12px!important;font-size:13px!important;padding:9px 12px!important}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page="family"></nav>
+
+<header class="pagehero"><div class="in">
+ <div>
+  <p class="kick rv">For sons, daughters and caregivers</p>
+  <h1 class="split" style="margin-top:8px">For the ones who <em>care</em>.</h1>
+  <p class="sub rv">You worry about them every day, from across town or across the world. Katte gives your parents a place to belong, and gives you a way to stay close.</p>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px" data-d="1"><a class="btn sun" href="events.html#passes" data-off-href="index.html#join" data-off-text="Request a Katte for my parent">Book for my parent</a><a class="btn ghost" href="#postcard">Send them a postcard</a></div>
+ </div>
+ <div class="art rv" data-d="2" id="heroart"></div>
+</div></header>
+
+<section class="band green">
+ <div class="thanks">
+  <p class="kick rv">First, thank you</p>
+  <p class="big split" style="margin-top:14px">Looking after a parent is quiet, constant work. The calls, the reminders, the worrying. <em>We see you.</em> Katte is here to share a little of it.</p>
+  <p class="sign rv">From all of us at Rasphera</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="head"><p class="kick rv">How we keep you close</p><h2 class="h2 split" style="margin-top:8px">You'll always know how they're doing.</h2></div>
+ <div class="close" id="close"></div>
+</section>
+
+<section class="band softband" id="about-parent">
+ <div class="tool">
+  <div>
+   <p class="kick rv">Tell us about your parent</p>
+   <h2 class="h2 split" style="margin-top:8px">Help us welcome them by name.</h2>
+   <p class="sub rv">A few details so our hosts can greet them like an old friend: what they love, what helps, and who to call. You'll see their welcome card fill in as you type.</p>
+   <form class="formcard rv" id="pf" novalidate style="margin-top:26px">
+    <div class="row2"><label class="f">Their name<input id="p-name" placeholder="e.g. Lakshmi"></label><label class="f">They like to be called <span class="opt">(optional)</span><input id="p-call" placeholder="e.g. Lakshmi aunty, Amma"></label></div>
+    <label class="f">Which Katte?<select id="p-area"><option value="Koramangala">Katte Koramangala</option><option value="Malleshwaram">Katte Malleshwaram</option><option value="JP Nagar">Katte JP Nagar</option><option value="Another area">Another area in Bengaluru</option></select></label>
+    <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">They love</span><div class="chips sm" id="p-love"></div></div>
+    <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">Languages they're comfortable in</span><div class="chips sm" id="p-lang"></div></div>
+    <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">Things that help them <span class="opt">(optional)</span></span><div class="chips sm" id="p-help"></div></div>
+    <label class="f">Anything else our hosts should know? <span class="opt">(optional)</span><textarea id="p-note" placeholder="e.g. She used to teach Carnatic music. He's shy at first but loves to talk cricket."></textarea></label>
+    <div class="row2"><label class="f">Your name<input id="p-you" autocomplete="name"></label><label class="f">Your WhatsApp (emergency contact)<input id="p-ph" type="tel" inputmode="tel" placeholder="Include country code if outside India"></label></div>
+    <p class="err" id="perr" role="alert"></p>
+    <button class="btn sun" type="submit">Send their welcome card</button>
+    <p style="font-size:14px;color:var(--mute)">Shared only with the hosts at their Katte. Never public.</p>
+   </form>
+  </div>
+  <div class="preview rv" data-d="1"><div class="welcome" id="wcard"></div><p style="font-size:14px;color:var(--mute);margin-top:12px;text-align:center">Live preview of what our hosts will see</p></div>
+ </div>
+</section>
+
+<section class="band" id="postcard">
+ <div class="tool">
+  <div class="preview rv"><div class="post" id="post"><div class="msg" id="pmsg"></div><div class="addr"><span id="pto"></span><span id="parea"></span><span>Bengaluru</span></div><div class="stamp" id="pstamp"></div><div class="pm">KATTE<br>POST<br>2027</div></div><p style="font-size:14px;color:var(--mute);margin-top:16px;text-align:center">Live preview</p></div>
+  <div>
+   <p class="kick rv">Postcard from afar</p>
+   <h2 class="h2 split" style="margin-top:8px">Send them a note they can hold.</h2>
+   <p class="sub rv">Write a few lines to your parent. We'll print it as a postcard and hand it to them at their next Katte. A small surprise, from you, in their hands.</p>
+   <form class="formcard rv" id="cf" novalidate style="margin-top:26px">
+    <div class="row2"><label class="f">To<input id="c-to" placeholder="e.g. Amma"></label><label class="f">From<input id="c-from" placeholder="e.g. Priya, from Pune"></label></div>
+    <label class="f">At which Katte?<select id="c-area"><option>Koramangala</option><option>Malleshwaram</option><option>JP Nagar</option><option>Another area</option></select></label>
+    <label class="f">Your message <span class="opt" id="c-count">(up to 300 letters)</span><textarea id="c-msg" maxlength="300" placeholder="Write something they'll smile at…"></textarea></label>
+    <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">Pick a stamp</span><div class="chips sm" id="c-stamp"></div></div>
+    <p class="err" id="cerr" role="alert"></p>
+    <button class="btn sun" type="submit">Send my postcard</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band softband">
+ <div class="head"><p class="kick rv">More ways to show you care</p><h2 class="h2 split" style="margin-top:8px">Little things that mean a lot.</h2></div>
+ <div class="wrap cards">
+  <a class="card rv" href="events.html#passes" data-off-href="shop.html#gift" style="text-decoration:none"><span class="ic" data-ic="gift"></span><b data-off-text="Gift a Rasphera game">Gift a month of Katte</b><p data-off-text="A handcrafted game kit with your own card, for the next visit home.">Every weekly Katte plus both Big Katte days, with a welcome card in their hands.</p></a>
+  <a class="card rv" data-d="1" href="shop.html" style="text-decoration:none"><span class="ic" data-ic="games"></span><b>A game for home</b><p>Memory Flip or Token Tales: something to play when you visit, or on a video call.</p></a>
+  <div class="card rv" data-d="2"><span class="ic" data-ic="cake"></span><b>Their birthday, celebrated</b><p>Tell us their birthday and their Katte will celebrate it with them. You'll get the photo.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="circle rv"><div class="cup"><svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" fill="#f1ead9"/><path d="M34 58h52v22a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#d8c3a2" stroke="#1f3a23" stroke-width="3"/><path d="M86 64h6a10 10 0 0 1 0 20h-6" stroke="#1f3a23" stroke-width="3" fill="none"/><path d="M50 30c-6 8 6 12 0 20M64 26c-6 8 6 12 0 20M78 30c-6 8 6 12 0 20" stroke="#e8891c" stroke-width="3" fill="none" stroke-linecap="round"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></path></svg></div>
+  <div><span class="planned">Coming in 2027</span><h2 style="font-size:clamp(23px,2.8vw,32px);margin-top:10px">The caregivers' circle</h2><p class="sub" style="margin-top:10px">A relaxed monthly chai for the people who look after their parents. Share what's hard, swap what helps, and meet others who understand. Tell us you're interested and we'll invite you to the first one.</p><a class="btn" style="margin-top:20px" id="circleb" href="#" target="_blank" rel="noopener">I'd like to join</a></div>
+ </div>
+</section>
+
+<section class="band softband">
+ <div class="head"><p class="kick rv">Questions families ask</p><h2 class="h2 split" style="margin-top:8px">Straight answers.</h2></div>
+ <div class="faq" id="ffaq"></div>
+ <p style="text-align:center;margin-top:30px" class="rv"><a href="index.html#faq" style="font-weight:700;color:var(--g)">See all questions</a></p>
+</section>
+
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script>
+{
+const {$,$$,esc,wa,save}=K,{katte,ic}=KART;
+$$('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
+$('#heroart').innerHTML=`<div style="position:relative"><figure class="sph r43" style="margin:0"><img src="img/scenes/family-home.jpg" srcset="img/scenes/family-home-sm.jpg 720w, img/scenes/family-home.jpg 1400w" sizes="(max-width:860px) 92vw, 560px" alt="A grandfather building a wooden tower with his grandson while the family laughs around the table" fetchpriority="high" decoding="async"></figure><div class="chatb" style="position:absolute;right:14px;top:14px;width:min(46%,260px);z-index:3;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4);font-size:14px;animation:pop .8s 1s both"><b style="color:var(--g2);font-size:13px;display:block">Katte update</b>Appa won the game today and taught everyone a new one. 😊<small style="display:block;text-align:right;color:#8a8f86;font-size:12px">11:42 AM</small></div></div>`;
+
+const CL=[['phone','Before they come','We call you first, note what they love and what helps, and save your number as their emergency contact.'],['seat','On the day','Their seat is ready. A host welcomes them by name and introduces them to the group.'],['letter','After every Katte','A WhatsApp note and a photo: how the day went, and anything we noticed.'],['heart','Whenever you need','Call or message us any time. A real person from our team answers.']];
+$('#close').innerHTML=CL.map((c,i)=>`<div class="cl rv" style="--i:${i}" data-d="${i}"><span class="dot">${ic(c[0])}</span><b>${c[1]}</b><p>${c[2]}</p></div>`).join('');
+
+/* welcome card builder */
+const LOVE=['Old film songs','Bhajans','Cooking','Stories','Games','Gardening','Cricket','Reading','Crafts','Dancing'];
+const LANG=['Kannada','English','Hindi','Tamil','Telugu','Malayalam','Marathi'];
+const HELP=['Reading glasses','Hearing aid','A chair with arms','Sitting near the door','Help with steps','Regular water breaks','Speaking slowly'];
+const mk=(id,arr,type='checkbox')=>$(id).innerHTML=arr.map(v=>`<label><input type="${type}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
+mk('#p-love',LOVE);mk('#p-lang',LANG);mk('#p-help',HELP);
+const vals=id=>$$(id+' input:checked').map(i=>i.value);
+function card(){const n=$('#p-name').value.trim()||'Your parent',c=$('#p-call').value.trim(),love=vals('#p-love'),lang=vals('#p-lang'),help=vals('#p-help'),note=$('#p-note').value.trim();
+ $('#wcard').innerHTML=`<div class="top"><span class="av">${esc(n[0].toUpperCase())}</span><div><b>Meet ${esc(c||n)}</b><small>New member · Katte ${esc($('#p-area').value)}</small></div></div><div class="bd">
+ <div>${ic('heart')}<div><b>Loves</b><div class="tagl" style="margin-top:4px">${love.length?love.map(l=>`<span>${esc(l)}</span>`).join(''):'<span style="background:none;padding:0;color:var(--mute);font-weight:400">Pick a few things they love</span>'}</div></div></div>
+ <div>${ic('speak')}<div><b>Speaks</b> ${lang.length?esc(lang.join(', ')):'<span style="color:var(--mute)">Add their languages</span>'}</div></div>
+ ${help.length?`<div>${ic('shield')}<div><b>Helps them</b> ${esc(help.join(', '))}</div></div>`:''}
+ ${note?`<div>${ic('letter')}<div><b>From family</b> ${esc(note)}</div></div>`:''}
+ </div><div class="ft">Family contact: ${esc($('#p-you').value.trim()||'your name')} · ${esc($('#p-ph').value.trim()||'your number')}</div>`}
+$('#pf').addEventListener('input',card);$('#pf').addEventListener('change',card);card();
+$('#pf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#p-name').value.trim(),you=$('#p-you').value.trim(),ph=$('#p-ph').value.trim();
+ if(!n){$('#perr').textContent='Please add your parent\'s name.';return}if(!you||ph.replace(/\D/g,'').length<10){$('#perr').textContent='Please add your name and WhatsApp number.';return}$('#perr').textContent='';
+ const rec={name:n,call:$('#p-call').value.trim(),area:$('#p-area').value,love:vals('#p-love'),lang:vals('#p-lang'),help:vals('#p-help'),note:$('#p-note').value.trim(),family:you,phone:ph};
+ const ok=await save('profiles',rec);
+ const msg=`Namaskara! Here's a welcome card for my parent at Katte ${rec.area}.\nName: ${rec.name}${rec.call?' ('+rec.call+')':''}\nLoves: ${rec.love.join(', ')||'-'}\nLanguages: ${rec.lang.join(', ')||'-'}\nHelps: ${rec.help.join(', ')||'-'}${rec.note?'\nNote: '+rec.note:''}\nFamily contact: ${you}, ${ph}`;
+ $('#pf').innerHTML=`<div class="done"><div class="tick">${ic('heart',38)}</div><h3>Thank you, ${esc(you)}</h3><p>${ok?'We have their card.':'One more tap to send it.'} Our hosts will look out for ${esc(rec.call||rec.name)}.</p><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`});
+
+/* postcard */
+const ST={banyan:'<svg viewBox="0 0 56 56"><circle cx="28" cy="22" r="16" fill="#6f9e4f"/><rect x="25" y="30" width="6" height="16" fill="#fbf6ea"/><ellipse cx="28" cy="48" rx="18" ry="4" fill="#d8c3a2"/></svg>',flower:'<svg viewBox="0 0 56 56">'+[0,72,144,216,288].map(a=>`<ellipse cx="28" cy="16" rx="7" ry="12" fill="#ffb65c" transform="rotate(${a} 28 28)"/>`).join('')+'<circle cx="28" cy="28" r="7" fill="#e8891c"/></svg>',chai:'<svg viewBox="0 0 56 56"><path d="M12 24h28v12a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z" fill="#d8c3a2"/><path d="M40 28h4a5 5 0 0 1 0 10h-4" stroke="#d8c3a2" stroke-width="3" fill="none"/><path d="M20 10c-3 4 3 6 0 10M28 8c-3 4 3 6 0 10" stroke="#ffb65c" stroke-width="2.5" fill="none"/></svg>',heart:'<svg viewBox="0 0 56 56"><path d="M28 48C14 39 8 31 8 23c0-7 5-11 11-11 4 0 7 2 9 6 2-4 5-6 9-6 6 0 11 4 11 11 0 8-6 16-20 25z" fill="#ffb65c"/></svg>'};
+$('#c-stamp').innerHTML=Object.keys(ST).map((k,i)=>`<label><input type="radio" name="st" value="${k}"${i===0?' checked':''}><span>${k[0].toUpperCase()+k.slice(1)}</span></label>`).join('');
+function post(){const m=$('#c-msg').value,to=$('#c-to').value.trim(),fr=$('#c-from').value.trim();
+ $('#pmsg').innerHTML=`${esc(m||'Dear '+(to||'Amma')+',\nThinking of you today. Have a wonderful time at Katte.')}<span class="from">With love, ${esc(fr||'me')}</span>`;
+ $('#pto').textContent=to?'To '+to:'To Amma';$('#parea').textContent='Katte '+$('#c-area').value;$('#pstamp').innerHTML=ST[($('[name=st]:checked')||{}).value||'banyan'];$('#c-count').textContent=`(${300-m.length} letters left)`}
+$('#cf').addEventListener('input',post);$('#cf').addEventListener('change',post);post();
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const to=$('#c-to').value.trim(),fr=$('#c-from').value.trim(),m=$('#c-msg').value.trim();
+ if(!to||!fr||!m){$('#cerr').textContent='Please fill in who it\'s to, who it\'s from, and your message.';return}$('#cerr').textContent='';
+ const rec={to,from:fr,area:$('#c-area').value,msg:m,stamp:$('[name=st]:checked').value};const ok=await save('postcards',rec);
+ $('#post').animate([{transform:'rotate(-1.5deg)'},{transform:'rotate(4deg) translate(30px,-20px) scale(.96)',opacity:.6},{transform:'rotate(-1.5deg)',opacity:1}],{duration:900,easing:'ease-in-out'});
+ $('#cf').innerHTML=`<div class="done"><div class="tick">${ic('letter',38)}</div><h3>Postcard ready</h3><p>${ok?'We have your postcard.':'One more tap to send it.'} We'll print it and hand it to ${esc(to)} at their next Katte, and send you the photo.</p><a class="btn" href="${wa(`Namaskara! Please print this postcard for my parent at Katte ${rec.area}.\nTo: ${to}\nFrom: ${fr}\nStamp: ${rec.stamp}\n\n${m}`)}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`});
+
+$('#circleb').href=wa('Namaskara! I look after my parent and I\'d like to join the caregivers\' circle when it starts.');
+
+const FQ=[['I live abroad. Can I still book and pay for my parents?','Yes. Book from anywhere and pay online. Updates come to your WhatsApp, wherever you are.'],['What if my parent is shy or unsure?','Most people are, the first time. Our hosts introduce them gently, and they can just watch until they feel like joining in. Many families bring them for the first visit.'],['How will I know if something is wrong?','We keep your number as their emergency contact and call you straight away. You can also message us any time.'],['Can I visit the Katte with them?','Of course. Family is always welcome to come along, especially for the first visit or a Big Katte day.'],['Will they need help getting there?','We choose venues close to home and easy to reach. If they need help with travel, tell us and we\'ll talk through what works.']];
+$('#ffaq').innerHTML=FQ.map(f=>`<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Your First Katte</title>
+<meta name="description" content="What to expect on your first visit to a Katte.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Your First Katte"><meta property="og:description" content="What to expect on your first visit to a Katte.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE spoken directly to the senior: calm, reassuring, nothing to worry about; big text, can be read aloud
+   IDEA a friendly letter of welcome from a neighbour, with a little map of the morning
+   PICTURE a path of stepping stones from home to the katte, each stone one step of the day
+   COLOUR Katte cream and banyan green, marigold stones
+   TYPE larger than the rest of the site: 22px body, Fraunces headings
+   LAYOUT one column, letter, four steps, a checklist you can tick, reassurance, one big call button */
+body{font-size:18px}
+.letter{max-width:820px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,18px) 30px}
+.letter h1{font-size:clamp(34px,4.9vw,58px)}.letter h1 em{color:var(--leaf)}
+.letter .sub{font-size:clamp(17px,1.6vw,19px);max-width:none}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.path{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+.stone{display:grid;grid-template-columns:90px minmax(0,1fr);gap:22px;padding:22px 0;position:relative}
+.stone:not(:last-child):after{content:"";position:absolute;left:44px;top:110px;bottom:-10px;border-left:4px dotted var(--stone)}
+.stone .s{width:90px;height:72px;border-radius:50% 50% 46% 54%/60% 60% 40% 40%;background:var(--sun);display:grid;place-items:center;font:600 28px Fraunces,serif;color:#fff;box-shadow:0 8px 0 #b56b0f;transform:rotate(-4deg)}
+.stone:nth-child(2n) .s{transform:rotate(5deg);background:var(--leaf);box-shadow:0 8px 0 #3f6b33}
+.stone h2{font-size:clamp(23px,2.5vw,29px)}
+.stone p{color:var(--mute);margin-top:8px;font-size:18px}
+.check{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.check label{display:flex;align-items:center;gap:18px;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 22px;font-size:18px;font-weight:700;cursor:pointer;transition:all .3s var(--ease)}
+.check input{width:34px;height:34px;min-height:0;accent-color:var(--leaf);flex:none}
+.check label:has(input:checked){background:#eef4e8;border-color:#cfe0c2;color:var(--g)}
+.check label:has(input:checked) span{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--leaf)}
+.calm{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.calm div{background:rgba(251,246,234,.07);border:1.5px solid rgba(251,246,234,.18);border-radius:24px;padding:22px 24px}
+.calm b{display:block;font:600 21px Fraunces,serif;color:#fbf6ea}.calm p{color:#cfe0c2;margin-top:6px;font-size:17px}
+.callbig{display:flex;align-items:center;justify-content:center;gap:16px;min-height:84px;border-radius:999px;background:var(--sun2);color:#fff;font:600 clamp(20px,2.5vw,27px) Fraunces,serif;text-decoration:none;max-width:620px;margin:0 auto;box-shadow:0 14px 30px rgba(201,109,10,.35)}
+.callbig svg{width:38px;height:38px}
+.fvph{max-width:900px;margin:10px auto clamp(30px,5vw,56px);width:calc(100% - 36px)}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page=""></nav>
+<div id="readme">
+<header class="letter">
+ <p class="kick rv">Your first Katte</p>
+ <h1 class="split" style="margin-top:8px">Namaskara. <em>We're so glad you're coming.</em></h1>
+ <p class="sub rv">A first visit anywhere new can feel a little strange. So here is exactly what will happen, step by step. There's nothing to prepare and nothing to get right. Just come as you are.</p>
+ <div class="tools rv"><button class="read" type="button" data-read="readme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1f3a23"/><path d="M16 8q3 4 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg> Read this aloud</button><button class="read" type="button" id="bigger"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="2" y="19" font-size="18" font-weight="700" fill="#1f3a23" font-family="Georgia">A+</text></svg> Bigger text</button></div>
+</header>
+<figure class="sph r169 rv fvph"><img src="img/scenes/first-visit.jpg" srcset="img/scenes/first-visit-sm.jpg 720w, img/scenes/first-visit.jpg 1400w" sizes="(max-width:960px) 92vw, 900px" alt="A Katte host welcoming an elder at the door, beside a Welcome to Katte board" loading="lazy" decoding="async"><figcaption>A host meets you at the door</figcaption></figure>
+<section class="path">
+ <div class="stone rv"><span class="s">1</span><div><h2>Before you come</h2><p>Someone from our team will call you a day or two before, to say hello and answer any questions. Your family can come along the first time if you like.</p></div></div>
+ <div class="stone rv"><span class="s">2</span><div><h2>When you arrive</h2><p>A host will be at the door to welcome you by name. Your chair is ready. There's water, tea, and a washroom nearby.</p></div></div>
+ <div class="stone rv"><span class="s">3</span><div><h2>At the Katte</h2><p>We'll introduce you to a few people. Join in whenever you like, or simply sit and watch for a while. Every week is a little different, and there are always our handcrafted games on the table.</p></div></div>
+ <div class="stone rv"><span class="s">4</span><div><h2>Going home</h2><p>Before you leave, we take a photo, and you get a copy to keep. We'll see you next week, same place, same time.</p></div></div>
+</section>
+</div>
+<section class="band">
+ <div class="head"><p class="kick rv">Before you leave home</p><h2 class="h2 split" style="margin-top:8px">A little checklist. Tick as you go.</h2></div>
+ <div class="check" id="check"></div>
+</section>
+<section class="band green">
+ <div class="head"><p class="kick rv">If you're feeling unsure</p><h2 class="h2 split" style="margin-top:8px">That's completely normal.</h2></div>
+ <div class="calm">
+  <div class="rv"><b>"I won't know anyone."</b><p>Nobody did, the first time. Our hosts make sure you're introduced and never left sitting alone.</p></div>
+  <div class="rv"><b>"I'm not good at games."</b><p>Nobody keeps score that seriously. Most of the fun is the laughing.</p></div>
+  <div class="rv"><b>"What if I need to leave early?"</b><p>Then you leave early. No questions, no fuss. Just tell your host.</p></div>
+ </div>
+</section>
+<section class="band">
+ <div class="head"><h2 class="h2 split">Any question at all? Call us.</h2><p class="sub rv">A real person answers, in Kannada or English.</p></div>
+ <a class="callbig rv" href="tel:+919742462125"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>+91 97424 62125</a>
+</section>
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script>
+{
+const {$,$$}=K;
+const C=['My reading glasses','Comfortable clothes and footwear','A bottle of water','My phone, charged','A light shawl, in case it\'s cool','A friend or family member, if I like'];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('katteCheck')||'[]')}catch(e){}
+$('#check').innerHTML=C.map((c,i)=>`<label class="rv"><input type="checkbox" data-i="${i}"${saved.includes(i)?' checked':''}><span>${c}</span></label>`).join('');
+$('#check').addEventListener('change',()=>{const s=$$('#check input:checked').map(i=>+i.dataset.i);try{localStorage.setItem('katteCheck',JSON.stringify(s))}catch(e){}});
+$('#bigger').onclick=()=>$('#tsz')&&$('#tsz').click();
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

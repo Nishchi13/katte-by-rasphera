@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Contact Katte</title>
+<meta name="description" content="Contact Katte by Rasphera on WhatsApp or phone, +91 97424 62125.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Contact Katte"><meta property="og:description" content="Contact Katte by Rasphera on WhatsApp or phone, +91 97424 62125.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE "a real person will answer": the easiest possible ways to reach us, biggest first
+   IDEA the number written large on the fridge, the way families keep important numbers
+   PICTURE a big phone number card and a WhatsApp card side by side
+   COLOUR Katte cream and banyan green, WhatsApp green for its card
+   TYPE Fraunces numbers, Atkinson Hyperlegible
+   LAYOUT two big contact cards, message form, where we are, quick links; stacked on phones */
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1100px;margin:0 auto}
+.bc{border-radius:30px;padding:clamp(26px,4vw,44px);text-decoration:none;display:grid;gap:10px;transition:transform .4s var(--ease),box-shadow .4s}
+.bc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(0,0,0,.45)}
+.bc.call{background:var(--g);color:#e3eddb}.bc.wa{background:#1f7a3d;color:#e6f6ea}
+.bc svg{width:56px;height:56px}
+.bc b{font:600 clamp(25px,2.8vw,35px) Fraunces,serif;color:#fff;white-space:nowrap}
+.bc span{font-size:16px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.quick a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;font-weight:700;color:var(--g);transition:transform .3s var(--ease),border-color .3s}
+.quick a:hover{transform:translateY(-4px);border-color:var(--sun)}.quick a small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+@media(max-width:760px){.big2,.quick{grid-template-columns:1fr}.bc b{font-size:25px}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page=""></nav>
+<header class="pagehero" style="text-align:center"><div style="max-width:820px;margin:0 auto"><p class="kick rv">Contact</p><h1 class="split" style="margin-top:8px">Talk to a <em>real person</em>.</h1><p class="sub rv" style="margin:16px auto 0">Call us, WhatsApp us, or leave a message. Someone from our team will get back to you, in Kannada or English.</p></div></header>
+<section class="band" style="padding-top:0">
+ <div class="big2">
+  <a class="bc call rv" href="tel:+919742462125"><svg viewBox="0 0 24 24" fill="#ffb65c" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>Call us</span><b>+91 97424 62125</b><span>Tap to call from your phone</span></a>
+  <a class="bc wa rv" data-d="1" href="https://wa.me/919742462125?text=Namaskara%2C%20I%27d%20like%20to%20know%20more%20about%20Katte." target="_blank" rel="noopener" id="wacard"></a>
+ </div>
+</section>
+<section class="band softband">
+ <div class="split2">
+  <div><p class="kick rv">Leave a message</p><h2 class="h2 split" style="margin-top:8px">Prefer to write? We'll call you back.</h2><p class="sub rv">Tell us the best time to call. We'll keep it short and friendly.</p>
+   <p class="rv" style="margin-top:26px;color:var(--mute);font-size:15px"><b style="color:var(--g)">Registered office</b><br>Rasphera, #54/1 Sollepura, Hadenahalli Main Road, Sarjapura, Anekal, Karnataka 562125<br>Reg. No. BSD-F00154-2025-26</p></div>
+  <form class="formcard rv" id="mf" novalidate>
+   <div class="row2"><label class="f">Your name<input id="m-name" autocomplete="name"></label><label class="f">Phone<input id="m-ph" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+   <label class="f">Best time to call<select id="m-time"><option>Morning (9 to 12)</option><option>Afternoon (12 to 4)</option><option>Evening (4 to 7)</option><option>Any time</option></select></label>
+   <label class="f">Your message<textarea id="m-msg"></textarea></label>
+   <p class="err" id="merr" role="alert"></p>
+   <button class="btn sun" type="submit">Send message</button>
+  </form>
+ </div>
+</section>
+<section class="band">
+ <div class="head"><p class="kick rv">Looking for something?</p><h2 class="h2 split" style="margin-top:8px">Quick links.</h2></div>
+ <div class="quick">
+  <a class="rv" href="kattes.html">Find your Katte<small>Which one is near you</small></a>
+  <a class="rv" data-d="1" href="events.html" data-off-html="Events<small>Coming soon. Tell us what you'd love</small>">Events and passes<small>Dates and booking</small></a>
+  <a class="rv" data-d="2" href="first-visit.html">Your first visit<small>What to expect</small></a>
+  <a class="rv" data-d="3" href="index.html#faq">All questions<small>Straight answers</small></a>
+ </div>
+</section>
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script>
+{
+const {$,esc,wa,save}=K;
+$('#wacard').innerHTML=document.querySelector('.float').querySelector('svg').outerHTML+'<span>WhatsApp us</span><b>+91 97424 62125</b><span>Message any time. We reply in working hours.</span>';
+$('#mf').addEventListener('submit',async e=>{e.preventDefault();const r={name:$('#m-name').value.trim(),phone:$('#m-ph').value.trim(),time:$('#m-time').value,msg:$('#m-msg').value.trim()};
+ if(!r.name||r.phone.replace(/\D/g,'').length<10){$('#merr').textContent='Please add your name and a 10-digit phone number.';return}
+ const ok=await save('messages',r);
+ $('#mf').innerHTML=`<div class="done"><h3>Thank you, ${esc(r.name)}</h3><p>${ok?'We have your message and will call you ('+esc(r.time.toLowerCase())+').':'One more tap to send it.'}</p><a class="btn" target="_blank" rel="noopener" href="${wa(`Namaskara! Please call me back.\nName: ${r.name}\nPhone: ${r.phone}\nBest time: ${r.time}${r.msg?'\n'+r.msg:''}`)}">Send on WhatsApp</a></div>`});
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

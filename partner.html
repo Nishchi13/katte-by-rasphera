@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Partner with Katte</title>
+<meta name="description" content="Partner with Katte: care homes, residents associations and organisations in Bengaluru.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Partner with Katte"><meta property="og:description" content="Partner with Katte: care homes, residents associations and organisations in Bengaluru.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE clear and professional, still warm: what we bring to care homes, NGOs and companies, and how to start
+   IDEA a visiting kit: the Katte packed into a jute bag and carried to wherever seniors are
+   PICTURE the katte scene inside a doorway; three partner paths as tall cards
+   COLOUR Katte cream and banyan green, marigold for actions
+   TYPE Fraunces + Atkinson Hyperlegible
+   LAYOUT hero, three paths, how it works, enquiry form; stacked on phones */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1180px;margin:0 auto}
+.path{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s}
+.path:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(60,40,10,.45)}
+.path .ic{width:64px;height:64px;border-radius:20px;background:var(--soft);display:grid;place-items:center}.path .ic svg{width:34px;height:34px}
+.path h3{font-size:22px;margin-top:16px}.path p{color:var(--mute);font-size:15px;margin-top:8px}
+.path ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.path li{padding-left:28px;position:relative;font-size:15px}.path li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--leaf)}
+.path .btn{margin-top:auto}.path .gap{height:20px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+.steps4 div{position:relative;padding:24px;border-radius:24px;background:rgba(251,246,234,.06);border:1.5px solid rgba(251,246,234,.16)}
+.steps4 .n{font:600 38px/1 Fraunces,serif;color:#ffb65c}
+.steps4 b{display:block;font:600 18px Fraunces,serif;color:#fbf6ea;margin-top:8px}.steps4 p{color:#cfe0c2;font-size:15px;margin-top:4px}
+.door svg{width:100%;height:auto}
+@media(max-width:1000px){.paths{grid-template-columns:1fr}.steps4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps4{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page=""></nav>
+<header class="pagehero"><div class="in">
+ <div><p class="kick rv">Care homes, NGOs and companies</p><h1 class="split" style="margin-top:8px">Bring Katte to <em>your seniors</em>.</h1>
+  <p class="sub rv">Not every elder can come to a Katte. So we bring the Katte to them: our games, our hosts and the same warmth, in your care home or your community space.</p>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px" data-d="1"><a class="btn sun" href="#enquire">Start a conversation</a></div></div>
+ <div class="door rv" data-d="2" id="doorart"></div>
+</div></header>
+
+<section class="band softband">
+ <div class="head"><p class="kick rv">Ways to work together</p><h2 class="h2 split" style="margin-top:8px">Three ways to partner.</h2></div>
+ <div class="paths">
+  <div class="path rv"><span class="ic" data-ic="seat"></span><h3>Care homes and day centres</h3><p>Regular Katte sessions for your residents, run by our hosts.</p><ul><li>Our handcrafted games, set up and run for you</li><li>A schedule that fits your day</li><li>A short note after each session</li></ul><div class="gap"></div><a class="btn" href="#enquire" data-type="Care home">Plan sessions for us</a></div>
+  <div class="path rv" data-d="1"><span class="ic" data-ic="people"></span><h3>NGOs and community groups</h3><p>Partner with us to reach seniors in your neighbourhood, or to host a Katte in your space.</p><ul><li>Joint Kattes for the people you serve</li><li>A route for CSR support to reach seniors</li><li>Shared events on festival days</li></ul><div class="gap"></div><a class="btn" href="#enquire" data-type="NGO">Partner with us</a></div>
+  <div class="path rv" data-d="2"><span class="ic" data-ic="gift"></span><h3>Companies</h3><p>Support seniors in a way your team can see and take part in.</p><ul><li>Sponsor Katte sessions in care homes, through our NGO partners</li><li>Employee volunteering at Kattes</li><li>Bulk gifting of our games</li></ul><div class="gap"></div><a class="btn" href="#enquire" data-type="Company">Talk about sponsoring</a></div>
+ </div>
+</section>
+
+<section class="band green">
+ <div class="head"><p class="kick rv">How it works</p><h2 class="h2 split" style="margin-top:8px">From first call to first Katte.</h2></div>
+ <div class="steps4">
+  <div class="rv"><span class="n">1</span><b>We talk</b><p>A short call to understand your seniors and your space.</p></div>
+  <div class="rv" data-d="1"><span class="n">2</span><b>We visit</b><p>We see the space and meet the people we'll be with.</p></div>
+  <div class="rv" data-d="2"><span class="n">3</span><b>We plan</b><p>A simple plan with dates, numbers and costs, in writing.</p></div>
+  <div class="rv" data-d="3"><span class="n">4</span><b>We begin</b><p>The first Katte, and a note to you after each one.</p></div>
+ </div>
+</section>
+
+<section class="band" id="enquire">
+ <div class="split2">
+  <div><p class="kick rv">Enquire</p><h2 class="h2 split" style="margin-top:8px">Tell us a little, and we'll call you.</h2><p class="sub rv">Or call or WhatsApp us directly on <b>+91 97424 62125</b>.</p><p class="sub rv" style="font-size:15px">A note for companies: under India's CSR rules, CSR funds for our programmes are routed through registered NGO partners. We'll guide you through it.</p></div>
+  <form class="formcard rv" id="ef" novalidate>
+   <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">You are a</span><div class="chips" id="etype"></div></div>
+   <div class="row2"><label class="f">Your name<input id="e-name" autocomplete="name"></label><label class="f">Organisation<input id="e-org" autocomplete="organization"></label></div>
+   <div class="row2"><label class="f">Phone or WhatsApp<input id="e-ph" type="tel" inputmode="tel" autocomplete="tel"></label><label class="f">Email <span class="opt">(optional)</span><input id="e-em" type="email" autocomplete="email"></label></div>
+   <label class="f">What do you have in mind?<textarea id="e-msg" placeholder="e.g. 30 residents, weekday mornings, starting February"></textarea></label>
+   <p class="err" id="eerr" role="alert"></p>
+   <button class="btn sun" type="submit">Send enquiry</button>
+  </form>
+ </div>
+</section>
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script>
+{
+const {$,$$,esc,wa,save}=K;
+$$('[data-ic]').forEach(e=>e.innerHTML=KART.ic(e.dataset.ic));
+$('#doorart').innerHTML=`<figure class="sph arch"><img src="img/scenes/partner-carehome.jpg" srcset="img/scenes/partner-carehome-sm.jpg 720w, img/scenes/partner-carehome.jpg 1400w" sizes="(max-width:860px) 92vw, 560px" alt="Seniors in a care home common room building with wooden blocks, helped by a Rasphera team member" fetchpriority="high" decoding="async"><figcaption>Katte, inside your community</figcaption></figure>`;
+const T=['Care home','NGO','Company','Other'];
+$('#etype').innerHTML=T.map((t,i)=>`<label><input type="radio" name="et" value="${t}"${i===0?' checked':''}><span>${t==='NGO'?'NGO or community group':t==='Care home'?'Care home or day centre':t}</span></label>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(a){const r=$(`[name=et][value="${a.dataset.type}"]`);if(r)r.checked=true;setTimeout(()=>$('#e-name').focus({preventScroll:true}),700)}});
+if(/bulk/.test(location.hash)){}
+$('#ef').addEventListener('submit',async e=>{e.preventDefault();const r={type:$('[name=et]:checked').value,name:$('#e-name').value.trim(),org:$('#e-org').value.trim(),phone:$('#e-ph').value.trim(),email:$('#e-em').value.trim(),msg:$('#e-msg').value.trim()};
+ if(!r.name||!r.org){$('#eerr').textContent='Please add your name and organisation.';return}if(r.phone.replace(/\D/g,'').length<10){$('#eerr').textContent='Please add a 10-digit phone number.';return}
+ const ok=await save('partners',r);
+ $('#ef').innerHTML=`<div class="done"><div class="tick">${KART.ic('heart',38)}</div><h3>Thank you, ${esc(r.name)}</h3><p>${ok?'We have your enquiry and will call you soon.':'One more tap to send it.'}</p><a class="btn" target="_blank" rel="noopener" href="${wa(`Namaskara! Partnership enquiry.\nType: ${r.type}\nName: ${r.name}\nOrganisation: ${r.org}\nPhone: ${r.phone}${r.email?'\nEmail: '+r.email:''}${r.msg?'\n'+r.msg:''}`)}">Send on WhatsApp</a></div>`});
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

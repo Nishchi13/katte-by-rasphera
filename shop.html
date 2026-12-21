@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Katte Shop and Gifts</title>
+<meta name="description" content="Handcrafted, eco-friendly game kits from Rasphera: Memory Flip, Token Tales and Constructopia.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Katte Shop and Gifts"><meta property="og:description" content="Handcrafted, eco-friendly game kits from Rasphera: Memory Flip, Token Tales and Constructopia.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE a small craft shop that wraps your gift with care: honest prices, a handwritten card, made for older hands
+   IDEA a gift box being packed on a wooden counter: choose the game, write the card, tie it with jute
+   PICTURE three illustrated kits that move when you look at them; a gift card that updates live and opens when you finish
+   COLOUR Katte cream, reclaimed-wood tan, banyan green for the premium pack, marigold prices
+   TYPE Fraunces for names and the card, Atkinson Hyperlegible for reading
+   LAYOUT hero, kits, gift builder with live card, why our games, gifting for companies; a cart drawer on every screen size */
+.hero2{text-align:center;padding:clamp(40px,6vw,90px) max(5vw,18px) 20px}
+.hero2 h1{font-size:clamp(34px,4.9vw,62px);max-width:17ch;margin:10px auto 0}.hero2 h1 em{color:var(--leaf)}
+.hero2 .sub{margin:16px auto 0}
+.shero{position:relative;max-width:980px;margin:38px auto 0}
+.fchip{position:absolute;background:#fffdf8;color:var(--g);font-weight:700;font-size:15px;border-radius:999px;padding:9px 16px;box-shadow:0 14px 28px -14px rgba(60,40,10,.55);white-space:nowrap;text-decoration:none;animation:chipf 6s ease-in-out infinite;z-index:3}
+.fchip:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+.fchip.c1{left:-26px;top:14%}.fchip.c2{right:-30px;top:30%;animation-delay:-2s}.fchip.c3{left:-18px;bottom:16%;animation-delay:-4s}
+.fchip.c4{right:24px;bottom:-20px;background:var(--sun2);color:#fff;animation:none}.fchip.c4:before{display:none}.fchip.c4:hover{background:#b35f06}
+@keyframes chipf{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.fchip{position:static;display:inline-block;margin:6px 4px 0;animation:none;font-size:14px}.shero{text-align:center}.shero .sph{margin-bottom:10px}}
+.trio{display:flex;justify-content:center;gap:clamp(8px,2vw,24px);margin:36px auto 0;max-width:900px}
+.trio div{flex:1;max-width:280px;animation:float 6s ease-in-out infinite}.trio div:nth-child(2){animation-delay:-2s;transform:translateY(-14px)}.trio div:nth-child(3){animation-delay:-4s}
+@keyframes float{50%{translate:0 -10px}}
+.trio svg{width:100%;height:auto}
+/* product photos */
+.kit .art .kpic{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,40,10,.28));transition:transform .8s cubic-bezier(.22,1,.36,1);transform:translateY(14px) scale(.94);opacity:0}
+.kit.seen .art .kpic{transform:none;opacity:1;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+.kit:hover .art .kpic{transform:translateY(-8px) scale(1.04) rotate(-1.5deg)}
+.trio .kpic{width:100%;height:220px;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(60,40,10,.3))}
+.ci .th .kpic{width:100%;height:100%;object-fit:contain;padding:4px}
+.pick .kpic{width:100%;height:70px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.kit .art .kpic{opacity:1;transform:none}}
+
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1240px;margin:0 auto}
+.kit{background:var(--paper);border:1px solid var(--line);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),box-shadow .5s}
+.kit:hover{transform:translateY(-10px);box-shadow:0 36px 60px -30px rgba(60,40,10,.45)}
+.kit.prem{background:var(--g);border-color:var(--g);color:#e3eddb}.kit.prem h3{color:#fbf6ea}.kit.prem p{color:#cfe0c2}
+.kit .art{height:250px;position:relative;background:radial-gradient(circle at 50% 60%,#f6ecd8,#e8d7b6)}
+.kit.prem .art{background:radial-gradient(circle at 50% 60%,#3d6b40,#1a3220)}
+.kit .art svg{position:absolute;inset:0;width:100%;height:100%}
+.kit .badge{display:inline-block;align-self:flex-start;margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:3px 11px;background:#f6ead3;color:var(--sun2)}
+.kit.prem .badge{background:#ffb65c;color:#3a2400}
+.kit .body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.kit h3{font-size:26px}.kit p{color:var(--mute);margin-top:8px;font-size:16px}
+.kit .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kit .tags span{font-size:14px;font-weight:700;border-radius:999px;padding:3px 12px;background:var(--soft);color:var(--g2)}
+.kit.prem .tags span{background:rgba(251,246,234,.12);color:#e3eddb}
+.kit .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
+.kit .price{font:600 28px Fraunces,serif;color:var(--g)}.kit.prem .price{color:#ffb65c;font-size:20px}
+.kit.prem .btn{background:#ffb65c;color:#3a2400}
+.kit .added{position:absolute;inset:auto 0 0 0;background:var(--leaf);color:#fff;text-align:center;font-weight:700;padding:10px;transform:translateY(100%);transition:transform .4s var(--ease)}
+.kit.flash .added{transform:none}
+.disc{transform-box:fill-box;transform-origin:center;transition:transform .7s var(--ease)}
+.kit:hover .disc,.kit.play .disc,.trio .disc{transform:scaleX(-1)}
+.disc .num{transition:opacity .2s .25s;opacity:0}.kit:hover .disc .num,.kit.play .disc .num,.trio .disc .num{opacity:1}
+.disc .back{transition:opacity .2s .25s}.kit:hover .disc .back,.kit.play .disc .back,.trio .disc .back{opacity:0}
+.tok{animation:bobt 3.2s ease-in-out infinite;transform-box:fill-box}@keyframes bobt{50%{transform:translateY(-8px)}}
+.blk{transform-box:fill-box;transform:translateY(-260px);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.kit.seen .blk,.kit.play .blk,.kit:hover .blk,.trio .blk{transform:none;opacity:1}
+/* gift builder */
+.gb{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.gcard{position:sticky;top:110px;perspective:1600px}
+.gc{position:relative;aspect-ratio:4/3;transform-style:preserve-3d}
+.gc .front,.gc .inside{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;box-shadow:0 30px 60px -24px rgba(60,40,10,.5)}
+.gc .front{background:var(--g);display:grid;place-items:center;transition:transform 1s var(--ease);transform-origin:0 50%;z-index:2;overflow:hidden}
+.gc.open .front{transform:rotateY(-160deg)}
+.gc .front svg{width:62%;height:auto}
+.gc .front b{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:600 20px Fraunces,serif;color:#fbf6ea}
+.gc .inside{background:#fffaf0;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px;border:1px solid #eadfc8}
+.gc .inside .greet{font:600 clamp(20px,2.1vw,26px) Fraunces,serif;color:var(--g)}
+.gc .inside .msg{font:italic 600 clamp(14px,1.3vw,16px)/1.5 Fraunces,serif;color:#2a2418;flex:1;white-space:pre-wrap;word-break:break-word;overflow:hidden}
+.gc .inside .from{color:var(--sun2);font-weight:700}
+.gc .inside .box{display:flex;flex-wrap:wrap;gap:6px}.gc .inside .box span{font-size:14px;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 10px;color:var(--g)}
+.jute{position:absolute;left:-6px;right:-6px;top:46%;height:18px;background:repeating-linear-gradient(90deg,#c8a675 0 6px,#b8955f 6px 8px);border-radius:4px;z-index:3;box-shadow:0 2px 0 #0002;transition:opacity .6s}
+.gc.open .jute{opacity:0}
+.cardhint{text-align:center;margin-top:14px;font-size:14px;color:var(--mute)}
+.addon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;background:#fff}
+.addon:has(input:checked){border-color:var(--sun2);background:#fff7ea}
+.addon input{width:24px;height:24px;min-height:0;accent-color:var(--sun2)}
+.addon b{display:block;font-size:16px}.addon small{color:var(--mute);font-size:14px}
+.addon .amt{font:600 17px Fraunces,serif;color:var(--g);white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pick label{display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pick span{display:grid;gap:4px;text-align:center;border:2px solid var(--line);border-radius:18px;padding:10px;background:#fff;transition:all .2s;font-weight:700;font-size:15px}
+.pick span svg{width:100%;height:70px}
+.pick span small{font-weight:400;color:var(--mute);font-size:14px}
+.pick input:checked+span{border-color:var(--sun2);background:#fff7ea;transform:translateY(-3px)}
+.pick input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+/* cart */
+.cartbtn{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 16px;border-radius:999px;border:0;background:var(--g);color:#fff;font-weight:700;font-size:15px;box-shadow:0 12px 28px rgba(0,0,0,.25);cursor:pointer;transition:transform .3s var(--ease)}
+.cartbtn svg{width:26px;height:26px}.cartbtn .n{background:#ffb65c;color:#3a2400;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.cartbtn.bump{animation:bump .5s var(--ease)}@keyframes bump{40%{transform:scale(1.15)}}
+.drawer{position:fixed;inset:0;z-index:80;pointer-events:none}
+.drawer .sh{position:absolute;inset:0;background:rgba(16,30,19,.5);opacity:0;transition:opacity .4s}
+.drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(460px,100vw);background:var(--paper);transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer.open{pointer-events:auto}.drawer.open .sh{opacity:1}.drawer.open .pn{transform:none}
+.pn .hd{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.pn .hd h3{font-size:22px}.pn .x{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);font-size:22px;cursor:pointer;color:var(--g)}
+.pn .items{flex:1;overflow:auto;padding:10px 22px;display:grid;gap:12px;align-content:start}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0;animation:pop .4s var(--ease)}
+.ci .th{width:72px;height:60px;border-radius:12px;background:#efe4cf;overflow:hidden}.ci .th svg{width:100%;height:100%}
+.ci b{display:block;font:600 16px Fraunces,serif;color:var(--g)}.ci small{color:var(--mute);font-size:14px}
+.ci .q{display:flex;align-items:center;gap:8px;margin-top:6px}.ci .q button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:16px;cursor:pointer}
+.ci .amt{font:600 16px Fraunces,serif;color:var(--g);white-space:nowrap}
+.pn .ft{border-top:1px solid var(--line);padding:18px 22px;display:grid;gap:12px}
+.pn .tot{display:flex;justify-content:space-between;align-items:baseline}.pn .tot b{font:600 25px Fraunces,serif;color:var(--g)}
+.pn .empty{text-align:center;color:var(--mute);padding:40px 10px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+@media(max-width:1000px){.kits{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.gb{grid-template-columns:1fr}.gcard{position:relative;top:0}}
+@media(max-width:620px){.kits,.why{grid-template-columns:1fr}.cartbtn span.t{display:none}.cartbtn{padding:0 16px}.trio div:nth-child(3){display:none}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page="shop"></nav>
+<p class="announce">New: Rasphera game kits arrive in January 2027. Order now and we'll confirm delivery on WhatsApp.</p>
+
+<header class="hero2">
+ <p class="kick rv">Rasphera games</p>
+ <h1 class="split">Gifts that bring people <em>to the table</em>.</h1>
+ <p class="sub rv">Handcrafted from reclaimed wood, bamboo and jute. Made for older hands and best played together, at Katte or at home.</p>
+ <div class="shero">
+  <figure class="sph r169 rv" data-d="1"><img src="img/scenes/games-day.jpg" srcset="img/scenes/games-day-sm.jpg 720w, img/scenes/games-day.jpg 1400w" sizes="(max-width:1000px) 92vw, 980px" alt="Elders laughing as they build towers with Rasphera's Constructopia blocks" fetchpriority="high" decoding="async"></figure>
+  <span class="fchip c1">Reclaimed wood</span><span class="fchip c2">No screens, no batteries</span><span class="fchip c3">Made for older hands</span>
+  <a class="fchip c4" href="#kitlist">See the 3 games ↓</a>
+ </div>
+</header>
+
+<section class="band" id="kits"><div class="kits" id="kitlist"></div></section>
+
+<section class="band softband" id="gift">
+ <div class="head"><p class="kick rv">Make it a gift</p><h2 class="h2 split" style="margin-top:8px">Pack a gift box, with a card in your words.</h2><p class="sub rv">Pick a game, write a note, and we'll tie it up in jute and send it to them. Watch the card come together as you go.</p></div>
+ <div class="gb">
+  <div class="gcard rv"><div class="gc" id="gc"><div class="front"><div id="gfront"></div><b>A gift for you</b></div><div class="jute"></div><div class="inside"><div class="greet" id="ggreet"></div><div class="msg" id="gmsg"></div><div class="box" id="gbox"></div><div class="from" id="gfrom"></div></div></div><p class="cardhint" id="ghint">Tap the card to open it</p></div>
+  <form class="formcard rv" id="gf" data-d="1" novalidate>
+   <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">1. Choose the game</span><div class="pick" id="gpick"></div></div>
+   <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">2. Who is it for?</span><div class="chips" id="gwho"></div></div>
+   <label class="f">3. Your message<textarea id="gmsgin" maxlength="280" placeholder="e.g. For all the games you taught me. Now it's your turn to win."></textarea></label>
+   <label class="f">From<input id="gfromin" placeholder="e.g. Ravi and family"></label>
+   <label class="addon live-only"><input type="checkbox" id="gaddon"><span><b>Add a month of Katte</b><small>Every weekly Katte plus both Big Katte days, with a welcome card</small></span><span class="amt">+₹2,500</span></label>
+   <button class="btn sun" type="submit">Add gift box to cart</button>
+  </form>
+ </div>
+</section>
+
+<section class="band">
+ <div class="head"><p class="kick rv">Why our games</p><h2 class="h2 split" style="margin-top:8px">Made slowly, for slow afternoons.</h2></div>
+ <div class="why" id="why"></div>
+</section>
+
+<section class="band green">
+ <div class="split2"><div><p class="kick rv">For companies</p><h2 class="h2 split" style="margin-top:8px">Gifting for elders, in bulk.</h2><p class="sub rv">Festival hampers for your employees' parents, gifts for a care home you support, or a thank-you for senior clients. We'll help you choose and pack.</p></div>
+ <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn sun" href="partner.html#enquire">Talk to us about bulk gifting</a></div></div>
+</section>
+
+<footer class="site"></footer>
+
+<button class="cartbtn" id="cartbtn" type="button" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><span class="t">Your cart</span><span class="n" id="cartn">0</span></button>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="sh" id="dsh"></div><aside class="pn" role="dialog" aria-label="Your cart">
+ <div class="hd"><h3>Your cart</h3><button class="x" id="dclose" type="button" aria-label="Close cart">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="ft" id="cft"></div>
+</aside></div>
+
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script>
+{
+const {$,$$,esc,wa,save}=K,{KITS,PASSES,rupee,kitPic}=KATTE;
+$('#kitlist').innerHTML=Object.entries(KITS).map(([k,v],i)=>`<article class="kit${v.premium?' prem':''} rv" data-d="${i}" id="kit-${k}"><div class="art">${kitPic(v)}</div><div class="body"><span class="badge">${v.premium?'Premium pack':'Signature kit'}</span><h3>${v.name}</h3><p>${v.long}</p><div class="tags">${v.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="foot"><span class="price">${v.price?rupee(v.price):'Price on request'}</span><button class="btn${v.premium?'':' sun'} sm" type="button" data-add="${k}">Add to cart</button></div></div><div class="added">Added to your cart</div></article>`).join('');
+const kio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('play','seen'),500);setTimeout(()=>e.target.classList.remove('play'),3200);kio.unobserve(e.target)}}),{threshold:.5});$$('.kit').forEach(k=>kio.observe(k));
+
+/* cart (kept in this browser only) */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('katteCart')||'[]')}catch(e){cart=[]}
+const store=()=>{try{localStorage.setItem('katteCart',JSON.stringify(cart))}catch(e){}};
+const linePrice=it=>{const kp=KITS[it.kit].price;return kp==null?null:(kp+(it.month?PASSES.gift.price:0))*it.qty};
+function renderCart(){const n=cart.reduce((a,b)=>a+b.qty,0);$('#cartn').textContent=n;
+ if(!cart.length){$('#items').innerHTML='<p class="empty">Your cart is empty.<br>Pick a game or build a gift box.</p>';$('#cft').innerHTML='';return}
+ $('#items').innerHTML=cart.map((it,i)=>{const k=KITS[it.kit],p=linePrice(it);return `<div class="ci"><div class="th">${kitPic(k,true)}</div><div><b>${k.name}${it.gift?' gift box':''}</b>${it.gift?`<small>For ${esc(it.who)}${it.month?' + a month of Katte':''}</small>`:''}<div class="q"><button type="button" data-q="${i}" data-d="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="One more">+</button></div></div><span class="amt">${p==null?'On request':rupee(p)}</span></div>`}).join('');
+ const known=cart.map(linePrice).filter(v=>v!=null).reduce((a,b)=>a+b,0),unk=cart.some(it=>linePrice(it)==null);
+ $('#cft').innerHTML=`<div class="tot"><span>Total</span><b>${rupee(known)}${unk?'<small style="font:400 14px Atkinson Hyperlegible;color:var(--mute)"> + premium pack</small>':''}</b></div><label class="f">Deliver to (city or PIN code)<input id="cpin" placeholder="e.g. 560034"></label><a class="btn sun" id="cgo" href="#" target="_blank" rel="noopener">Order on WhatsApp</a><p style="font-size:14px;color:var(--mute)">Online payment opens soon. We'll confirm delivery and share a UPI or card link.</p>`;
+ const go=$('#cgo');const upd=()=>{go.href=wa(`Namaskara! I'd like to order from Rasphera:\n${cart.map(it=>`- ${KITS[it.kit].name}${it.gift?` gift box for ${it.who}${it.month?' + a month of Katte':''}`:''} x ${it.qty}${it.msg?`\n  Card: "${it.msg}" from ${it.from}`:''}`).join('\n')}\nTotal: ${rupee(known)}${unk?' + premium pack price':''}\nDeliver to: ${$('#cpin').value||'(to share)'}`)};$('#cpin').oninput=upd;upd();go.onclick=()=>save('orders',{cart,pin:$('#cpin').value})}
+function add(it){const same=cart.find(c=>!c.gift&&!it.gift&&c.kit===it.kit);if(same)same.qty++;else cart.push(it);store();renderCart();const b=$('#cartbtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add({kit:a.dataset.add,qty:1});const k=a.closest('.kit');k.classList.add('flash');setTimeout(()=>k.classList.remove('flash'),1600)}
+ const q=e.target.closest('[data-q]');if(q){const it=cart[+q.dataset.q];it.qty+=+q.dataset.d;if(it.qty<1)cart.splice(+q.dataset.q,1);store();renderCart()}});
+const dr=$('#drawer'),openD=o=>{dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);if(o)setTimeout(()=>$('#dclose').focus(),100)};
+$('#cartbtn').onclick=()=>openD(true);$('#dclose').onclick=()=>openD(false);$('#dsh').onclick=()=>openD(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')openD(false)});
+renderCart();
+
+/* gift builder */
+$('#gpick').innerHTML=Object.entries(KITS).map(([k,v],i)=>`<label><input type="radio" name="gk" value="${k}"${i===0?' checked':''}><span>${kitPic(v,true)}${v.name}<small>${v.price?rupee(v.price):'On request'}</small></span></label>`).join('');
+const WHO=[['Amma','Dear Amma'],['Appa','Dear Appa'],['Ajji','Dear Ajji'],['Thatha','Dear Thatha'],['Someone special','For you']];
+$('#gwho').innerHTML=WHO.map((w,i)=>`<label><input type="radio" name="gw" value="${i}"${i===0?' checked':''}><span>${w[0]}</span></label>`).join('');
+$('#gfront').innerHTML=`<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="38" r="28" fill="#6f9e4f"/><circle cx="40" cy="46" r="16" fill="#5c8a43"/><circle cx="80" cy="46" r="17" fill="#5c8a43"/><rect x="57" y="50" width="6" height="26" fill="#fbf6ea"/><ellipse cx="60" cy="78" rx="34" ry="6" fill="#d8c3a2"/></svg>`;
+function gcard(){const k=KITS[$('[name=gk]:checked').value],w=WHO[+$('[name=gw]:checked').value];
+ $('#ggreet').textContent=w[1]+',';$('#gmsg').textContent=$('#gmsgin').value||'A little something to play, and a reason to call me and tell me who won.';
+ $('#gbox').innerHTML=`<span>${k.name}</span>${$('#gaddon').checked?'<span>A month of Katte</span>':''}`;$('#gfrom').textContent='With love, '+($('#gfromin').value||'me')}
+$('#gf').addEventListener('input',gcard);$('#gf').addEventListener('change',()=>{gcard();$('#gc').classList.add('open');$('#ghint').textContent='Tap the card to close it'});gcard();
+$('#gc').addEventListener('click',()=>{const o=$('#gc').classList.toggle('open');$('#ghint').textContent=o?'Tap the card to close it':'Tap the card to open it'});
+$('#gmsgin').addEventListener('focus',()=>$('#gc').classList.add('open'));
+$('#gf').addEventListener('submit',e=>{e.preventDefault();add({kit:$('[name=gk]:checked').value,qty:1,gift:true,who:WHO[+$('[name=gw]:checked').value][0],msg:$('#gmsgin').value.trim(),from:$('#gfromin').value.trim()||'me',month:$('#gaddon').checked});
+ $('#gc').animate([{transform:'none'},{transform:'translateY(-20px) rotate(-3deg) scale(.95)'},{transform:'none'}],{duration:700,easing:'ease-in-out'});setTimeout(()=>openD(true),600)});
+
+const W=[['leaf','Kind to the earth','Reclaimed wood, bamboo and jute. No plastic, no batteries.'],['hands','Made for older hands','Big pieces, smooth edges and clear, high-contrast markings.'],['people','Better together','Every game is built for two or more. They start conversations.'],['star','Rooted in Karnataka','Inspired by the wooden-toy craft our state is known for.']];
+$('#why').innerHTML=W.map((w,i)=>`<div class="card rv" data-d="${i}"><span class="ic">${KART.ic(w[0])}</span><b>${w[1]}</b><p>${w[2]}</p></div>`).join('');
+if(location.hash==='#gift')setTimeout(()=>$('#gift').scrollIntoView(),300);
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

@@ -1,0 +1,76 @@
+/* Katte type scale: one set of sizes for every page. Loaded last so pages stay consistent.
+   Readers who want bigger text use the AA button, which enlarges everything evenly. */
+body{font-size:16px!important;line-height:1.6}
+h1{font-size:clamp(32px,4.2vw,52px)!important;line-height:1.08!important}
+h2,.h2{font-size:clamp(26px,3vw,38px)!important;line-height:1.15!important}
+h3{font-size:clamp(18px,1.6vw,22px)!important;line-height:1.25!important}
+h4{font-size:19px!important}
+.sub,.lead{font-size:17px!important}
+.kick{font-size:15px!important}
+p{font-size:inherit}
+.btn{font-size:16px!important}.btn.sm{font-size:15px!important}
+label.f,label{font-size:15px}
+input,select,textarea{font-size:16px!important}
+/* special display text, kept larger on purpose but in proportion */
+.cap p{font-size:clamp(24px,3.4vw,40px)!important}.cap p small{font-size:16px!important}
+.week .big{font-size:clamp(26px,3.6vw,44px)!important}
+.thanks p.big{font-size:clamp(22px,2.6vw,32px)!important}
+.bc b{font-size:clamp(24px,2.6vw,34px)!important}
+.msg{font-size:17px!important}
+.stone p,.calm p,.check label{font-size:16px!important}
+.meaning p{font-size:16px!important}
+.word .say{font-size:20px!important}
+.callbig{font-size:clamp(20px,2.4vw,26px)!important}
+.skills span{font-size:clamp(17px,1.8vw,21px)!important}
+.top2 h1{font-size:clamp(26px,2.8vw,36px)!important}
+
+/* phones: calmer headings, same 16px reading text */
+@media(max-width:640px){
+ h1{font-size:28px!important}
+ h2,.h2{font-size:23px!important}
+ h3{font-size:18px!important}
+ h4{font-size:17px!important}
+ .sub,.lead{font-size:16px!important}
+ .kick{font-size:14px!important}
+ .btn{font-size:15px!important;min-height:48px}
+ .cap p{font-size:23px!important}
+ .week .big{font-size:24px!important}
+ .thanks p.big{font-size:21px!important}
+ .bc b{font-size:24px!important}
+ .top2 h1{font-size:24px!important}
+ .kc .nm,.kt h3,.kit h3,.ps h3{font-size:20px!important}
+ .facts b{font-size:17px!important}
+ .stub b,.dayp .num{font-size:34px!important}
+ .ps .pr,.kit .price{font-size:24px!important}
+}
+/* ---- one scale for every component ---- */
+/* small print: never below 14px */
+small,.tag small,.nm small,.d small,.sel,.rib,.seg button,.bub small,.mapnote,.planned,.soon,.st,.badge,.pill,.chat .who,.legend,.fine{font-size:14px!important}
+/* card and list titles */
+.card b,.pr b,.cl b,.door b,.ev b,.tli b,.calm b,.kind b,.how b,.always b,.mentors b,.pp b,.prom b,.steps4 b,.ask b,.kc .nm,.ps h3,.kit h3,.kt h3,.mv h3,.flow h3,.stone h2,.welcome .top b,.res b,.nxr strong,.nx strong,.tk h3,.dayp h4,.gm h3,.path h3,.two .card h3,.ci b,.mtk .b strong,.memc .pp b,.tkt .b strong,.circle h2,.bday h2{font-size:20px!important;line-height:1.25!important}
+/* display lines, kept in proportion with headings */
+.week .big{font-size:clamp(26px,3vw,38px)!important}
+.thanks p.big{font-size:clamp(21px,2.2vw,28px)!important}
+.bc b{font-size:clamp(22px,2.2vw,26px)!important}
+.callbig{font-size:22px!important}
+.call b{font-size:20px!important}
+.skills span{font-size:18px!important}
+.gc .inside .greet{font-size:22px!important}
+.ptop h2{font-size:clamp(26px,3vw,38px)!important}
+.word .say{font-size:18px!important}
+/* forms: identical on every page */
+label,label.f,.finder label{font-size:15px!important;font-weight:700}
+label .opt{font-size:14px!important;font-weight:400}
+input,select,textarea{font-size:16px!important;min-height:50px;border-radius:14px}
+textarea{min-height:90px}
+.chips span,.chips.sm span{font-size:15px!important;min-height:44px}
+.formcard,form.card{gap:16px}
+.formcard h3,form.card h3{font-size:22px!important}
+.err{font-size:15px!important}
+/* text-size control: same steps on every page */
+.ts1 body{zoom:1.12!important}.ts2 body{zoom:1.25!important}
+@media(max-width:640px){
+ .card b,.pr b,.cl b,.door b,.ev b,.tli b,.calm b,.kind b,.how b,.always b,.mentors b,.pp b,.prom b,.steps4 b,.ask b,.kc .nm,.ps h3,.kit h3,.kt h3,.mv h3,.flow h3,.stone h2,.welcome .top b,.res b,.nxr strong,.nx strong,.tk h3,.dayp h4,.gm h3,.path h3,.two .card h3,.ci b,.mtk .b strong,.memc .pp b,.tkt .b strong,.circle h2,.bday h2{font-size:18px!important}
+ .week .big{font-size:24px!important}.ptop h2{font-size:24px!important}.formcard h3,form.card h3{font-size:20px!important}
+}
+.fbody h3{font-size:clamp(22px,2vw,26px)!important;line-height:1.2!important}.fnote p{font-size:17px!important}@media(max-width:640px){.fnote p{font-size:16px!important}}

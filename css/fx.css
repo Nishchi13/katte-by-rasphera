@@ -1,0 +1,97 @@
+/* Katte motion layer: gentle, warm, never in a hurry. All of it switches off for people who prefer less motion. */
+
+/* smooth page-to-page transitions (Chrome, Edge, Safari 18+); others simply load as normal */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fxOut .35s ease both}
+::view-transition-new(root){animation:fxIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes fxIn{from{opacity:0;transform:translateY(14px)}}
+body{animation:fxBody .6s ease both}
+@keyframes fxBody{from{opacity:0}}
+
+/* falling banyan leaves in the opening band of every page */
+.fx-leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fx-leaves i{position:absolute;top:-40px;width:var(--s);height:var(--s);opacity:0;animation:fxFall var(--d) linear var(--w) infinite}
+.fx-leaves i svg{width:100%;height:100%;display:block;animation:fxSway calc(var(--d)/4) ease-in-out infinite alternate}
+@keyframes fxFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%{opacity:.85}85%{opacity:.7}100%{opacity:0;transform:translate3d(var(--x),110vh,0) rotate(var(--r))}}
+@keyframes fxSway{from{transform:translateX(-14px) rotate(-18deg)}to{transform:translateX(14px) rotate(18deg)}}
+.fx-host{position:relative;isolation:isolate}
+.fx-host>*:not(.fx-leaves){position:relative;z-index:1}
+
+/* the little orange line under every section label draws itself */
+.kick{position:relative;display:inline-block}
+.kick:after{content:"";position:absolute;left:0;bottom:-5px;height:2.5px;width:100%;background:currentColor;border-radius:2px;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .25s;opacity:.7}
+.head .kick:after,[style*="text-align:center"] .kick:after,.kick[style*="text-align:center"]:after{transform-origin:50% 50%}
+.kick.fx-in:after{transform:scaleX(1)}
+
+/* pictures unveil with a soft wipe */
+.fx-wipe{clip-path:inset(0 0 100% 0 round 24px);transition:clip-path 1.2s cubic-bezier(.65,0,.25,1)}
+.fx-wipe.fx-in{clip-path:inset(0 0 0 0 round 0)}
+
+/* cards lean towards the pointer */
+.fx-tilt{transform-style:preserve-3d;will-change:transform}
+.fx-tilt.fx-tilting{transition:transform .12s ease-out!important}
+.fx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s;z-index:3}
+.fx-tilting .fx-glare{opacity:1}
+
+/* buttons: a ripple where you tap, a sheen when you hover the main ones */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:fxRip .7s ease-out forwards;pointer-events:none;z-index:-1}
+.btn.ghost .fx-ripple{background:rgba(31,58,35,.18)}
+@keyframes fxRip{to{transform:scale(1);opacity:0}}
+.btn.sun:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s ease;z-index:-1}
+.btn.sun:hover:after{left:130%}
+
+/* menu links: underline slides in */
+.links a:not(.btn){position:relative}
+.links a:not(.btn):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--sun2,#c96d0a);border-radius:2px;transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.links a:not(.btn):hover:after{transform:scaleX(1);transform-origin:0 50%}
+.links a.on{text-decoration:none!important}.links a.on:after{transform:scaleX(1)}
+.brand img{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.brand:hover img{transform:rotate(-3deg) scale(1.04)}
+
+/* the italic word in big headings glows softly */
+h1 em,h2 em{background:linear-gradient(90deg,currentColor 0%,currentColor 40%,#e8b15c 50%,currentColor 60%,currentColor 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxShine 7s ease-in-out 1.5s infinite}
+@keyframes fxShine{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+
+/* a slow ribbon of words */
+.fx-marquee{overflow:hidden;background:var(--g,#1f3a23);color:#fbf6ea;padding:18px 0;border-block:1px solid rgba(255,255,255,.08)}
+.fx-marquee .tr{display:flex;width:max-content;animation:fxMarq 40s linear infinite}
+.fx-marquee span{font:600 clamp(20px,2.4vw,30px) Fraunces,Georgia,serif;padding:0 26px;white-space:nowrap;display:inline-flex;align-items:center;gap:26px}
+.fx-marquee span:after{content:"";width:10px;height:10px;border-radius:50%;background:#ffb65c}
+.fx-marquee span:nth-child(3n+2){color:#ffb65c;font-style:italic}
+.fx-marquee:hover .tr{animation-play-state:paused}
+@keyframes fxMarq{to{transform:translateX(-50%)}}
+
+/* scroll-linked depth for opening pictures */
+.fx-par{will-change:transform;transition:opacity .9s ease!important}
+
+/* the footer banyan sways */
+.fx-foot-tree{display:block;width:120px;height:auto;margin-bottom:12px}
+.fx-foot-tree .cn{transform-origin:60px 70px;animation:fxSwayT 6s ease-in-out infinite}
+@keyframes fxSwayT{50%{transform:rotate(-2.5deg)}}
+
+/* back to top */
+.fx-top{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:54;width:52px;height:52px;border-radius:50%;border:2px solid var(--line,#e4dccb);background:#fffdf8;color:var(--g,#1f3a23);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(60,40,10,.2);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.fx-top.on{opacity:1;transform:none;pointer-events:auto}
+.fx-top svg{width:22px;height:22px}
+.fx-top:hover{background:var(--g,#1f3a23);color:#fff}
+body:has(.cartbtn) .fx-top{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px)}
+
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ body{animation:none}.fx-leaves{display:none}.fx-wipe{clip-path:none}
+ h1 em,h2 em{animation:none;-webkit-text-fill-color:currentColor;background:none}
+ .fx-marquee .tr{animation:none}.fx-foot-tree .cn{animation:none}
+}
+@media(max-width:640px){.fx-leaves i:nth-child(n+6){display:none}.fx-top{width:46px;height:46px}}
+/* images fade in once they have loaded, never pop */
+img.fx-img{opacity:0;transition:opacity .6s ease}
+img.fx-img.fx-ok{opacity:1}
+/* footer logo card: space is held, card rises once, logo fades in */
+footer a.flogo{aspect-ratio:auto;min-height:0}
+footer a.flogo img{aspect-ratio:460/279}
+.js footer a.flogo{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.js footer a.flogo.fx-in{opacity:1;transform:none}
+.js footer a.flogo.fx-in:hover{transform:translateY(-3px) rotate(-1deg)}
+@media(prefers-reduced-motion:reduce){img.fx-img{opacity:1;transition:none}.js footer a.flogo{opacity:1;transform:none}}

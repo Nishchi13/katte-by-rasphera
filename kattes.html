@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Find your Katte</title>
+<meta name="description" content="Kattes are coming to neighbourhoods across Bengaluru. See how a Katte works and request one for your area.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Find your Katte"><meta property="og:description" content="Kattes are coming to neighbourhoods across Bengaluru. See how a Katte works and request one for your area.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE helpful and local: "which Katte is mine?" answered in one step, with all three Kattes always in view
+   IDEA a hand-drawn neighbourhood map on the community notice board, with a dotted walking path from your home to your Katte
+   PICTURE an illustrated Bengaluru map: roads draw themselves, three labelled Katte pins drop in, your area drops a pin and a little walker follows the path to your Katte
+   COLOUR cream paper map, banyan-green parks, blue-green lakes; each Katte keeps its own colour (marigold, leaf, plum)
+   TYPE Fraunces for place names, Atkinson Hyperlegible for reading
+   LAYOUT finder left and map right; three Katte cards side by side; the week at a glance; details of the chosen Katte; request form; stacked on phones */
+.hero{padding:clamp(28px,4vw,56px) max(5vw,18px) clamp(24px,3vw,40px)}
+.hero .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 em{color:var(--leaf)}
+.finder{margin-top:24px;background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 50px -30px rgba(60,40,10,.4);position:relative}
+.finder label{font-weight:700;display:block;margin-bottom:10px}
+.frow{display:flex;gap:10px;position:relative}.frow .inw{flex:1;position:relative}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1.5px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);list-style:none;margin:0;padding:6px;z-index:20;max-height:260px;overflow:auto}
+.sug li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sug li small{color:var(--mute);font-size:14px;white-space:nowrap}.sug li i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px}
+.sug li[aria-selected=true],.sug li:hover{background:var(--soft)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px;color:var(--mute);align-items:center}
+.quick button{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}.quick button:hover{border-color:var(--stone2)}
+.res{margin-top:14px;border-radius:18px;padding:14px 16px;display:none}
+.res.on{display:block;animation:pop .5s var(--ease)}
+.res.ok{background:#eef4e8;border:1.5px solid #cfe0c2}.res.no{background:#fff4e2;border:1.5px solid #f0c98a}
+.res b{font:600 20px Fraunces,serif;color:var(--g);display:block}.res p{color:var(--mute);font-size:15px;margin-top:4px}
+.res .btn{margin-top:10px}
+/* map */
+.map{position:relative;width:100%;max-width:640px;aspect-ratio:1;justify-self:center}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road{fill:none;stroke:#dccaa6;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:road 2.2s var(--ease) forwards}
+@keyframes road{to{stroke-dashoffset:0}}
+.lake{animation:shim 5s ease-in-out infinite}@keyframes shim{50%{opacity:.7}}
+.cover{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;transition:transform .9s var(--ease),opacity .6s}
+.cover.on{transform:scale(1);opacity:1}
+.loc{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease);transition-delay:calc(var(--i)*45ms)}
+.loc.on{opacity:1;transform:none}
+.loc text{font:700 12px "Atkinson Hyperlegible",sans-serif;fill:#3a4637;paint-order:stroke;stroke:#f8f4eb;stroke-width:4px}
+.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 10}
+/* html pins over the map, always readable */
+.pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1s + var(--i)*.2s);z-index:3}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-180%)}}
+.pin .tag{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:2px solid var(--c);border-radius:14px;padding:6px 12px 7px;box-shadow:0 10px 20px -10px rgba(0,0,0,.35);white-space:nowrap;transition:transform .35s var(--ease),background .3s,color .3s}
+.pin .tag b{font:600 16px Fraunces,serif;color:var(--g)}.pin .tag small{font-size:13px;color:var(--mute);font-weight:700}
+.pin .stem{width:3px;height:14px;background:var(--c)}
+.pin .dot{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);position:relative}
+.pin .dot:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--c);animation:ring 2.2s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.pin:hover .tag,.pin:focus-visible .tag{transform:translateY(-3px)}
+.pin.on{z-index:4}.pin.on .tag{background:var(--c);transform:translateY(-4px) scale(1.06)}.pin.on .tag b,.pin.on .tag small{color:#fff}
+.pin:focus-visible{outline:none}.pin:focus-visible .tag{box-shadow:0 0 0 4px rgba(232,137,28,.5)}
+.you{position:absolute;transform:translate(-50%,-9px);display:flex;flex-direction:column-reverse;align-items:center;pointer-events:none;z-index:5;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+.you span{background:var(--g);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.you i{width:14px;height:14px;border-radius:50%;background:var(--g);border:3px solid #fff;margin-bottom:4px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mapnote{position:absolute;left:0;bottom:-24px;font-size:13px;color:var(--mute)}
+/* katte cards */
+.cards3{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kc{position:relative;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:0;overflow:hidden;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.kc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(60,40,10,.45)}
+.kc[aria-selected=true]{border-color:var(--c);box-shadow:0 26px 50px -24px rgba(60,40,10,.45),0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);transform:translateY(-6px)}
+.kc .band2{height:118px;position:relative;background:linear-gradient(180deg,var(--t),#f3ead6)}
+.kc .band2 svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:110px;width:auto}
+.kc .band2{overflow:hidden;height:150px}.kc .band2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}.kc:hover .band2 img,.kc[aria-selected="true"] .band2 img{transform:scale(1.06)}.kc .sel{z-index:2}
+.kc .sel{position:absolute;right:14px;top:14px;background:var(--c);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;opacity:0;transform:scale(.8);transition:all .35s var(--ease)}
+.kc[aria-selected=true] .sel{opacity:1;transform:none}
+.kc .bd{padding:18px 20px 20px;display:grid;gap:6px}
+.kc .nm{font:600 24px Fraunces,serif;color:var(--g)}.kc .nm small{display:block;font:700 13px "Atkinson Hyperlegible";color:var(--mute)}
+.kc .row{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.kc .row svg{width:18px;height:18px;flex:none}
+.kc .nx{margin-top:6px;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute)}.kc .nx b{display:block;color:var(--g);font-size:15px}
+.kc .go{margin-top:8px;font-weight:700;color:var(--sun2);font-size:15px}
+.kc .canopy{transform-origin:50% 100%;transition:transform .8s var(--ease)}.kc:hover .canopy{transform:scale(1.06) rotate(-1deg)}
+/* week */
+.week{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;min-height:140px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.wd b{font-size:14px;color:var(--mute)}
+.wd .kp{width:100%;border-radius:12px;padding:8px 6px;color:#fff;font-size:14px;overflow-wrap:anywhere;font-weight:700;line-height:1.25;background:var(--c);animation:pop .5s var(--ease) both;animation-delay:calc(var(--i)*90ms);cursor:pointer;border:0}
+.wd.has{border-color:var(--stone)}.wd .kp .long{display:none}
+.weeknote{text-align:center;color:var(--mute);font-size:15px;margin-top:16px}
+/* detail panel */
+.panel{max-width:1240px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(60,40,10,.5)}
+.swap{animation:swap .55s var(--ease)}@keyframes swap{from{opacity:0;transform:translateY(16px)}}
+.ptop{padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:26px;align-items:center;background:linear-gradient(135deg,var(--t),var(--paper) 70%)}
+.ptop .st{display:inline-block;font-size:14px;font-weight:700;background:var(--paper);color:var(--sun2);border-radius:999px;padding:3px 12px;border:1.5px solid var(--line)}
+.ptop h2{margin-top:10px}.ptop h2 small{display:block;font:700 15px "Atkinson Hyperlegible",sans-serif;color:var(--mute);margin-bottom:2px}
+.ptop p{color:var(--mute);margin-top:10px}
+.ptop .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ptop .scene svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 20px;border-right:1px solid var(--line)}.facts div:last-child{border:0}
+.facts small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.facts b{display:block;font:600 18px/1.3 Fraunces,serif;color:var(--g);margin-top:2px}
+.pbody{padding:clamp(22px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,48px)}
+.serves{display:flex;flex-wrap:wrap;gap:8px}
+.serves button{font-size:14px;font-weight:700;background:var(--soft);border:0;border-radius:999px;padding:6px 12px;color:var(--g);cursor:pointer;animation:pop .4s var(--ease) both;animation-delay:calc(var(--i)*35ms)}
+.serves button:hover{background:var(--stone)}
+.nexts{display:grid;gap:10px}
+.nxr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;animation:pop .5s var(--ease) both;animation-delay:calc(var(--i)*80ms);transition:border-color .2s,transform .3s var(--ease)}
+.nxr:hover{border-color:var(--stone);transform:translateX(4px)}
+.nxr .d{background:var(--soft);border-radius:12px;text-align:center;padding:6px 4px;line-height:1.1}
+.nxr .d b{display:block;font:600 24px Fraunces,serif;color:var(--g)}.nxr .d small{font-size:12px;font-weight:700;color:var(--sun2)}
+.nxr strong{display:block;font:600 17px Fraunces,serif;color:var(--g)}.nxr span{font-size:14px;color:var(--mute)}
+.nxr a{white-space:nowrap}
+.every{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1180px;margin:0 auto}
+.req{background:var(--g);color:#e3eddb}
+.req .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.req h2{color:#fbf6ea}.req .sub{color:#cfe0c2}
+@media(max-width:1000px){.every{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.hero .in,.ptop,.pbody,.req .in{grid-template-columns:1fr}.map{max-width:560px}.cards3{grid-template-columns:1fr;max-width:560px}.kc .band2{height:130px}.kc .band2 svg{height:84px}}
+@media(max-width:1000px){.week{grid-template-columns:1fr;gap:10px;max-width:460px}.wd:not(.has){display:none}.wd{min-height:0;flex-direction:row;padding:10px 12px;align-items:center;text-align:left}.wd b{width:44px;color:var(--g)}.wd .kp{font-size:15px;padding:10px 12px;text-align:left}.wd .kp .long{display:inline}}
+@media(max-width:640px){.pin .tag{padding:4px 8px}.pin .tag b{font-size:13px}.pin .tag small{display:none}.loc text{display:none}.every{grid-template-columns:1fr}.frow{flex-direction:column}.nxr{grid-template-columns:56px minmax(0,1fr)}.nxr a{grid-column:1/-1}}
+.soonbox{background:#fff8ec;border:1.5px dashed #e8b874;border-radius:22px;padding:22px 24px;align-self:start}.soonbox h3{font:600 22px Fraunces,serif;color:var(--g)}.soonbox p{color:var(--mute);font-size:16px;margin:8px 0 16px}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page="kattes"></nav>
+
+<header class="hero"><div class="in">
+ <div>
+  <p class="kick rv">Find your Katte</p>
+  <h1 class="split" style="margin-top:8px">A Katte <em>near you</em>.</h1>
+  <p class="sub rv">We're bringing Kattes to neighbourhoods all over Bengaluru: the same place, the same day, the same friendly faces every week. Type where you live to see how a Katte could work for you, or request one.</p>
+  <div class="finder rv" data-d="1">
+   <label for="loc">Where do you (or your parents) live?</label>
+   <div class="frow"><div class="inw"><input id="loc" placeholder="e.g. Jayanagar, HSR Layout, Rajajinagar" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><ul class="sug" id="sug" role="listbox" hidden></ul></div><button class="btn sun" id="findb" type="button">Check my area</button></div>
+   <div class="quick" id="quick"></div>
+   <div class="res" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="map rv" data-d="2" id="mapbox">
+  <svg viewBox="0 0 600 600" id="map" aria-hidden="true"></svg>
+  <div class="pins" id="pins" role="group" aria-label="Kattes on the map"></div>
+  <span class="mapnote">Example Kattes shown. Illustration, not to scale</span>
+ </div>
+</div></header>
+
+<section class="band" style="padding-top:clamp(30px,4vw,56px)">
+ <div class="head"><p class="kick rv">Example Kattes</p><h2 class="h2 split" style="margin-top:8px">See how a Katte works in a neighbourhood.</h2><p class="sub rv">Three examples to show who a Katte is for and how a week could look. We're not limited to these: we'll go wherever people ask.</p></div>
+ <div class="cards3" id="cards" role="tablist" aria-label="Choose a Katte"></div>
+</section>
+
+<section class="band" id="area" style="padding-top:0">
+ <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section class="band softband live-only">
+ <div class="head"><p class="kick rv">The week at a glance</p><h2 class="h2 split" style="margin-top:8px">How a week of Kattes could look.</h2></div>
+ <div class="week rv" id="week"></div>
+ <p class="weeknote rv">Example days: each neighbourhood's day is set with the people who join it. Plus two Big Katte days a month for everyone, from every neighbourhood. <a href="events.html" style="color:var(--g);font-weight:700">See all dates</a></p>
+</section>
+
+<section class="band">
+ <div class="head"><p class="kick rv">Same warmth, every neighbourhood</p><h2 class="h2 split" style="margin-top:8px">What every Katte has.</h2></div>
+ <div class="every">
+  <div class="card rv"><span class="ic" data-ic="pin"></span><b>A home base</b><p>One easy-to-reach venue, the same day each week.</p></div>
+  <div class="card rv" data-d="1"><span class="ic" data-ic="people"></span><b>A host team</b><p>Friendly faces who know every member by name.</p></div>
+  <div class="card rv" data-d="2"><span class="ic" data-ic="games"></span><b>Handcrafted games</b><p>Rasphera's wooden games, with new ones arriving.</p></div>
+  <div class="card rv" data-d="3"><span class="ic" data-ic="phone"></span><b>Family updates</b><p>A WhatsApp note and photo after every Katte.</p></div>
+ </div>
+</section>
+
+<section class="band req" id="request">
+ <div class="in">
+  <div><p class="kick" style="color:#ffb65c">Anywhere in Bengaluru</p><h2 class="h2 split" style="margin-top:8px">Request a Katte for your area.</h2>
+   <p class="sub">We're ready to go anywhere. Every request counts: the neighbourhoods that ask first, open first. We'll tell you the moment it's confirmed.</p></div>
+  <form class="formcard" id="rf" novalidate>
+   <div id="rbody" style="display:grid;gap:14px">
+    <label class="f">Your area<input id="r-area" placeholder="e.g. Whitefield" autocomplete="off"></label>
+    <div class="row2"><label class="f">Your name<input id="r-name" autocomplete="name"></label><label class="f">Phone or WhatsApp<input id="r-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxx xxxxx"></label></div>
+    <p class="err" id="rerr" role="alert"></p>
+    <button class="btn sun" type="submit" style="width:100%">Request a Katte here</button>
+   </div>
+   <div class="done" id="rok" hidden><h3>Thank you!</h3><p id="rokp"></p><a class="btn" id="rwa" href="#" target="_blank" rel="noopener" style="width:100%">Send it to us on WhatsApp</a></div>
+  </form>
+ </div>
+</section>
+
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script>
+{
+const {$,$$,esc,reduce,wa,save}=K,{AREAS,EVENTS,DOW,MON,MONL,LIVE}=KATTE;
+const NS='http://www.w3.org/2000/svg';
+const TINT={koramangala:'#fff0dc',malleshwaram:'#eaf2e2',jpnagar:'#f6e6ee'};
+const IDS=Object.keys(AREAS);
+let cur=null;
+$$('[data-ic]').forEach(e=>e.innerHTML=KART.ic(e.dataset.ic));
+
+/* approximate spots on the illustrated map (600 x 600, north at the top) */
+const SPOT={'Malleshwaram':[238,196],'Rajajinagar':[188,218],'Sadashivanagar':[268,172],'Seshadripuram':[262,232],'Vyalikaval':[252,184],'Yeshwanthpur':[204,150],'Basaveshwaranagar':[160,244],'Mathikere':[238,146],'Sanjaynagar':[290,138],'RT Nagar':[322,150],
+ 'Koramangala':[378,372],'HSR Layout':[424,432],'BTM Layout':[338,420],'Ejipura':[392,338],'Madiwala':[352,392],'Adugodi':[350,352],'Domlur':[410,300],'Indiranagar':[432,268],'Jakkasandra':[404,412],'Agara':[436,402],
+ 'JP Nagar':[262,452],'Jayanagar':[292,400],'Banashankari':[228,424],'Basavanagudi':[258,364],'Bannerghatta Road':[322,474],'Uttarahalli':[206,482],'Kumaraswamy Layout':[228,462],'Puttenahalli':[272,492],'Bilekahalli':[332,452],'Padmanabhanagar':[242,440]};
+const ELSE={'Whitefield':[548,300],'Electronic City':[420,566],'Hebbal':[320,104],'Yelahanka':[330,40],'Marathahalli':[500,336],'Kengeri':[78,436],'Vijayanagar':[176,286],'Hennur':[404,150],'Bellandur':[470,392],'Sarjapur Road':[500,440],'KR Puram':[500,240],'Nagarbhavi':[118,330]};
+const POS=k=>AREAS[k].map;
+
+/* ---------- the map ---------- */
+const map=$('#map');
+const roads=[['M300 40C296 160 302 300 300 560',10],['M40 300C160 296 440 304 560 300',10],['M110 120C200 200 400 400 500 490',8],['M490 110C400 200 200 400 110 490',8],['M300 300m-190 0a190 170 0 1 0 380 0a190 170 0 1 0-380 0',7],['M300 300m-110 0a110 95 0 1 0 220 0a110 95 0 1 0-220 0',5],['M180 120C220 160 240 200 250 260',4],['M420 220C400 300 390 360 360 430',4],['M200 420C240 400 290 380 330 360',4]];
+map.innerHTML=`<defs><radialGradient id="paper" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbf4e4"/><stop offset="1" stop-color="#efe2c6"/></radialGradient></defs>
+<path d="M300 34C420 30 540 110 566 230S560 470 470 540 230 600 130 530 20 360 40 230 180 38 300 34z" fill="url(#paper)" stroke="#e1d2b2" stroke-width="3"/>
+<g fill="#cfe0c2"><path d="M300 240c30-8 50 6 46 30s-36 30-56 18-20-40 10-48z"/><path d="M270 360c26-10 52 0 54 22s-24 36-48 30-34-42-6-52z"/></g>
+<g fill="#b9d6d2"><ellipse class="lake" cx="222" cy="168" rx="16" ry="10"/><ellipse class="lake" cx="358" cy="252" rx="20" ry="12"/><ellipse class="lake" cx="372" cy="430" rx="22" ry="12"/><ellipse class="lake" cx="470" cy="392" rx="40" ry="18"/><ellipse class="lake" cx="190" cy="390" rx="14" ry="9"/></g>
+${roads.map(([d,w],i)=>`<path class="road" d="${d}" stroke-width="${w}" style="animation-delay:${i*.1}s"/>`).join('')}
+<g font-family="Atkinson Hyperlegible,sans-serif" font-size="13" fill="#9a8f78" text-anchor="middle"><text x="318" y="290">Cubbon Park</text><text x="296" y="412">Lalbagh</text><text x="300" y="322" font-size="12">City centre</text></g>
+<g id="covers">${IDS.map(k=>{const[x,y]=POS(k);return `<circle class="cover" data-a="${k}" cx="${x}" cy="${y}" r="92" fill="${AREAS[k].col}" fill-opacity=".1" stroke="${AREAS[k].col}" stroke-width="2" stroke-dasharray="4 7"/>`}).join('')}</g>
+<g id="locs"></g><g id="routeg"></g>`;
+$$('.road').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())));
+if(reduce)$$('.road').forEach(p=>p.style.animation='none');
+
+/* html pins with labels that are always readable */
+$('#pins').innerHTML=IDS.map((k,i)=>{const a=AREAS[k],[x,y]=a.map;return `<button type="button" class="pin" data-a="${k}" style="left:${x/6}%;top:${y/6}%;--c:${a.col};--i:${i}" aria-label="Example Katte ${a.name}"><span class="tag"><b>Katte ${a.name}</b><small>${LIVE?a.day:'Example'}</small></span><span class="stem"></span><span class="dot"></span></button>`}).join('');
+$$('.pin').forEach(p=>p.onclick=()=>select(p.dataset.a,true));
+
+function showLocs(k){const g=$('#locs');const a=AREAS[k];const[px,py]=a.map;g.innerHTML=a.serves.filter(s=>SPOT[s]&&s!==a.name).map((s,i)=>{const[x,y]=SPOT[s];const under=Math.abs(x-px)<70&&y<py&&y>py-60;const left=x<px;return `<g class="loc" style="--i:${i}"><circle cx="${x}" cy="${y}" r="4.5" fill="${a.col}" stroke="#fff" stroke-width="2"/>${under?'':`<text x="${left?x-8:x+8}" y="${y+4}" text-anchor="${left?'end':'start'}">${esc(s)}</text>`}</g>`}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#locs .loc').forEach(l=>l.classList.add('on'))));
+ $$('.cover').forEach(c=>c.classList.toggle('on',c.dataset.a===k))}
+
+/* drop a "you" pin and walk the path to the Katte */
+function route(from,k,label){const rg=$('#routeg');const[tx,ty]=POS(k);const[fx,fy]=from;const mx=(fx+tx)/2+(fy-ty)*.25,my=(fy+ty)/2-(fx-tx)*.25;
+ const d=`M${fx} ${fy}Q${mx} ${my} ${tx} ${ty}`;const col=AREAS[k].col;
+ rg.innerHTML=`<path id="rp" class="route" d="${d}" stroke="${col}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" id="rdraw"/><g id="walker"><circle r="9" fill="#fff" stroke="${col}" stroke-width="3"/><circle r="4" fill="${col}"/>${reduce?'':`<animateMotion dur="3.2s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1" keyPoints="0;0;1" keyTimes="0;.19;1"><mpath href="#rp"/></animateMotion>`}</g>`;
+ const dp=$('#rdraw'),L=dp.getTotalLength();dp.style.strokeDasharray=L;dp.style.strokeDashoffset=L;dp.style.transition=reduce?'none':'stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1) .6s';dp.style.opacity=.35;requestAnimationFrame(()=>requestAnimationFrame(()=>dp.style.strokeDashoffset=0));
+ const w=$('#walker'),am=w.querySelector('animateMotion');if(reduce||!am||!am.beginElement)w.setAttribute('transform',`translate(${tx} ${ty})`);else am.beginElement();
+ $$('.you').forEach(y=>y.remove());const y=document.createElement('div');y.className='you';y.style.left=fx/6+'%';y.style.top=fy/6+'%';y.innerHTML=`<span>${esc(label)}</span><i></i>`;$('#pins').appendChild(y)}
+function routeNone(from,label){$('#routeg').innerHTML='';$$('.you').forEach(y=>y.remove());if(!from)return;const y=document.createElement('div');y.className='you';y.style.left=from[0]/6+'%';y.style.top=from[1]/6+'%';y.innerHTML=`<span>${esc(label)}</span><i></i>`;$('#pins').appendChild(y)}
+const nearest=([x,y])=>IDS.map(k=>[k,Math.hypot(POS(k)[0]-x,POS(k)[1]-y)]).sort((a,b)=>a[1]-b[1])[0][0];
+
+/* ---------- finder with suggestions ---------- */
+const ALL=[];IDS.forEach(k=>AREAS[k].serves.forEach(s=>ALL.push([s,k])));Object.keys(ELSE).forEach(s=>ALL.push([s,null]));
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const inp=$('#loc'),sug=$('#sug');let sel=-1,list=[];
+function suggest(){const q=norm(inp.value);if(q.length<2){sug.hidden=true;inp.setAttribute('aria-expanded','false');return}
+ list=ALL.filter(([s])=>norm(s).includes(q)).slice(0,7);sel=-1;
+ if(!list.length){sug.hidden=true;inp.setAttribute('aria-expanded','false');return}
+ sug.innerHTML=list.map(([s,k],i)=>`<li role="option" id="sg${i}" data-i="${i}" aria-selected="false"><span>${k?`<i style="background:${AREAS[k].col}"></i>`:'<i style="background:#c9bfa8"></i>'}${esc(s)}</span><small>${k?'Near Katte '+AREAS[k].name:'Request a Katte'}</small></li>`).join('');sug.hidden=false;inp.setAttribute('aria-expanded','true')}
+function mark(){$$('#sug li').forEach((l,i)=>l.setAttribute('aria-selected',i===sel));if(sel>=0)inp.setAttribute('aria-activedescendant','sg'+sel)}
+inp.addEventListener('input',suggest);
+inp.addEventListener('keydown',e=>{if(!sug.hidden&&list.length){if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%list.length;mark();return}if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+list.length)%list.length;mark();return}if(e.key==='Escape'){sug.hidden=true;return}}
+ if(e.key==='Enter'){e.preventDefault();if(sel>=0)inp.value=list[sel][0];sug.hidden=true;find()}});
+sug.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();inp.value=list[+li.dataset.i][0];sug.hidden=true;find()}});
+inp.addEventListener('blur',()=>setTimeout(()=>sug.hidden=true,150));
+$('#quick').innerHTML='Try: '+['Jayanagar','HSR Layout','Rajajinagar','Whitefield'].map(s=>`<button type="button">${s}</button>`).join('');
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){inp.value=b.textContent;find()}});
+function find(){const q=inp.value.trim(),r=$('#res');if(!q){inp.focus();return}const n=norm(q);
+ const hit=ALL.find(([s])=>norm(s)===n)||ALL.find(([s])=>norm(s).includes(n)&&n.length>=3)||ALL.find(([s])=>n.includes(norm(s))&&norm(s).length>=4);
+ r.className='res on '+(hit&&hit[1]?'ok':'no');void r.offsetWidth;
+ if(hit&&hit[1]){const k=hit[1],a=AREAS[k];r.innerHTML=`<b>${esc(hit[0])} is near our example Katte ${a.name}</b><p>Request a Katte for ${esc(hit[0])} and we'll count you in. The more requests from your area, the sooner it opens.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sun sm" href="#request" data-req="${esc(hit[0])}">Request a Katte here</a><a class="btn ghost sm" href="#area" data-go="${k}">See Katte ${a.name}</a></div>`;
+  select(k,false);route(SPOT[hit[0]]||POS(k),k,hit[0])}
+ else{const name=hit?hit[0]:q,pt=hit?ELSE[hit[0]]:null,nk=pt?nearest(pt):null;
+  r.innerHTML=`<b>Let's bring a Katte to ${esc(name)}</b><p>We're ready to go anywhere in Bengaluru. Request one for ${esc(name)} and we'll count you in.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sun sm" href="#request" data-req="${esc(name)}">Request a Katte here</a>${nk?`<a class="btn ghost sm" href="#area" data-go="${nk}">See an example Katte</a>`:''}</div>`;
+  if(pt){select(nk,false);route(pt,nk,name)}else routeNone(null)}}
+$('#findb').onclick=find;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,false)}const q=e.target.closest('[data-req]');if(q){$('#r-area').value=q.dataset.req;setTimeout(()=>$('#r-name').focus({preventScroll:true}),700)}});
+
+/* ---------- the three cards ---------- */
+const nextOf=k=>EVENTS.filter(e=>e.area===k)[0];
+const clock='<svg viewBox="0 0 24 24" fill="none" stroke="#c96d0a" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',calI='<svg viewBox="0 0 24 24" fill="none" stroke="#c96d0a" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',pinI='<svg viewBox="0 0 24 24" fill="none" stroke="#c96d0a" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+const tree=(col,i)=>`<svg viewBox="0 0 240 120" aria-hidden="true"><g class="canopy"><circle cx="120" cy="50" r="36" fill="#5c8a43"/><circle cx="92" cy="62" r="24" fill="#4c7a3c"/><circle cx="150" cy="60" r="25" fill="#4c7a3c"/><circle cx="128" cy="32" r="18" fill="#6f9e4f"/></g><rect x="115" y="62" width="10" height="44" fill="#2a3324"/><ellipse cx="120" cy="112" rx="64" ry="9" fill="#b99f7b"/><ellipse cx="120" cy="108" rx="64" ry="8" fill="#e3d2b2"/>${[-40,-16,16,40].map((d,k)=>`<circle cx="${120+d}" cy="${90-(k%2)*2}" r="6" fill="#a8714a"/><path d="M${112+d} 106q8-18 16 0z" fill="${k===i%4?col:['#7a4e8a','#d99a2b','#5c8a43','#b4561e'][k]}"/>`).join('')}</svg>`;
+$('#cards').innerHTML=IDS.map((k,i)=>{const a=AREAS[k],e=nextOf(k);return `<button type="button" role="tab" class="kc rv" data-d="${i}" data-a="${k}" aria-selected="false" aria-controls="panel" style="--c:${a.col};--t:${TINT[k]}"><span class="band2">${a.photo?`<img src="${a.photo}-sm.jpg" alt="" loading="lazy" decoding="async">`:tree(a.col,i)}<span class="sel">Selected</span></span><span class="bd"><span class="nm"><small>Katte</small>${a.name}</span>${LIVE?`<span class="row">${calI}Every ${a.day.replace(/s$/,'')}</span><span class="row">${clock}${a.time.replace(' to ','–')}</span>`:`<span class="row">${calI}Day chosen with the neighbourhood</span><span class="row">${clock}Morning or evening, as people prefer</span>`}<span class="row">${pinI}Venue being finalised</span>${LIVE&&e?`<span class="nx"><b>First Katte: ${DOW[e.date.getDay()]}, ${e.date.getDate()} ${MON[e.date.getMonth()]}</b>${esc(e.title)}</span>`:(LIVE?'':`<span class="nx"><b>Dates coming soon</b>Request it to help it open sooner</span>`)}<span class="go">See details →</span></span></button>`}).join('');
+$$('.kc').forEach(c=>c.onclick=()=>select(c.dataset.a,true));
+$('#cards').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=IDS.indexOf(cur),n=(i+(e.key==='ArrowRight'?1:-1)+IDS.length)%IDS.length;select(IDS[n],false);$(`.kc[data-a="${IDS[n]}"]`).focus()});
+
+/* ---------- week at a glance ---------- */
+const W=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],WI=[1,2,3,4,5,6,0];
+$('#week').innerHTML=W.map((d,i)=>{const ks=IDS.filter(k=>AREAS[k].dayIdx===WI[i]);return `<div class="wd${ks.length?' has':''}"><b>${d}</b>${ks.map((k,j)=>`<button type="button" class="kp" style="--c:${AREAS[k].col};--i:${i}" data-go="${k}"><span class="long">Katte </span>${AREAS[k].name}</button>`).join('')}</div>`}).join('');
+$('#week').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)setTimeout(()=>$('#area').scrollIntoView({behavior:reduce?'auto':'smooth'}),50)});
+
+/* ---------- detail panel ---------- */
+function select(k,scroll){if(!AREAS[k])return;const changed=k!==cur;cur=k;const a=AREAS[k];
+ $$('.kc').forEach(c=>c.setAttribute('aria-selected',c.dataset.a===k));$$('.kc').forEach(c=>c.tabIndex=c.dataset.a===k?0:-1);
+ $$('.pin').forEach(p=>p.classList.toggle('on',p.dataset.a===k));showLocs(k);
+ if(changed){const nx=EVENTS.filter(e=>e.area===k||e.area==='all').slice(0,4);
+ $('#panel').style.setProperty('--t',TINT[k]);
+ $('#panel').innerHTML=`<div class="swap"><div class="ptop" style="--t:${TINT[k]}"><div><span class="st">Example Katte</span><h2><small>Katte</small>${a.name}</h2><p>${a.blurb}</p><div class="ctas">${LIVE?`<a class="btn sun" href="events.html#${k}">See dates and book</a>`:`<a class="btn sun" href="#request" data-req="${a.name}">Request this Katte</a>`}<a class="btn ghost" href="talk.html">Ask by voice</a></div></div><div class="scene">${a.photo?`<figure class="sph r43" style="margin:0"><img src="${a.photo}.jpg" srcset="${a.photo}-sm.jpg 720w, ${a.photo}.jpg 1400w" sizes="(max-width:900px) 90vw, 460px" alt="An example of how Katte ${a.name} could look" decoding="async"><figcaption>How it could look</figcaption></figure>`:KART.katte(420,{lights:1})}</div></div>
+ <div class="facts"><div><small>Meets</small><b>${LIVE?'Every '+a.day.replace(/s$/,''):'Once a week'}</b></div><div><small>Time</small><b>${LIVE?a.time.replace(' to ','–'):'Set with you'}</b></div><div><small>Big Katte days</small><b>${LIVE?'Twice a month':'Planned too'}</b></div><div><small>Venue</small><b>Being finalised</b></div></div>
+ <div class="pbody"><div><h3>Who it's for</h3><p style="color:var(--mute);margin:6px 0 14px">Seniors living in and around these areas. Tap one to see it on the map.</p><div class="serves">${a.serves.map((s,i)=>`<button type="button" style="--i:${i}" data-loc="${esc(s)}">${esc(s)}</button>`).join('')}</div><p style="color:var(--mute);font-size:15px;margin-top:16px">Live nearby but not listed? You're still welcome. Just tell us where you are.</p></div>
+ ${LIVE?'':`<div class="soonbox"><h3>Dates coming soon</h3><p>We're planning the first Kattes with partners right now. Tell us what you'd love, and be the first to hear when dates are announced.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sun sm" href="events.html">Help plan the first Kattes</a><a class="btn ghost sm" href="#request" data-req="${a.name}">Request this Katte</a></div></div>`}<div class="live-only"><h3>Coming up at Katte ${a.name}</h3><div class="nexts" style="margin-top:12px">${nx.map((e,i)=>`<div class="nxr" style="--i:${i}"><div class="d"><small>${DOW[e.date.getDay()].toUpperCase()}</small><b>${e.date.getDate()}</b><small>${MON[e.date.getMonth()]}</small></div><div><strong>${esc(e.title)}</strong><span>${e.type==='big'?'Big Katte day · ':''}${e.time}</span></div><a class="btn sm" href="events.html#${k}">Book</a></div>`).join('')}</div></div></div></div>`;
+ $$('#panel [data-loc]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.loc;find();$('#mapbox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})})}
+ try{history.replaceState(null,'','#'+k)}catch(_){}
+ if(scroll)$('#area').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+
+/* ---------- request form ---------- */
+$('#rf').addEventListener('submit',async e=>{e.preventDefault();const ar=$('#r-area').value.trim(),nm=$('#r-name').value.trim(),ph=$('#r-ph').value.replace(/[^\d+]/g,'');
+ if(!ar){$('#rerr').textContent='Please tell us your area.';$('#r-area').focus();return}if(!nm){$('#rerr').textContent='Please add your name.';$('#r-name').focus();return}if(ph.replace(/\D/g,'').length<10){$('#rerr').textContent='Please add a 10-digit phone number.';$('#r-ph').focus();return}
+ $('#rerr').textContent='';const ok=await save('requests',{area:ar,name:nm,phone:ph});
+ $('#rwa').href=wa(`Namaskara! Please start a Katte in ${ar}.\nName: ${nm}\nPhone: ${ph}`);
+ $('#rokp').textContent=ok?`Your request for ${ar} is counted. Send it on WhatsApp too for a quicker reply.`:`One more tap: send your request for ${ar} to us on WhatsApp and we'll count it.`;
+ $('#rbody').hidden=true;$('#rok').hidden=false});
+
+const h=location.hash.slice(1);select(AREAS[h]?h:'koramangala',false);if(AREAS[h])setTimeout(()=>$('#area').scrollIntoView(),300);
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>

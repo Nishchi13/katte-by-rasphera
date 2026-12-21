@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Learn and Volunteer at Katte</title>
+<meta name="description" content="Learn and volunteer at Katte, the neighbourhood community for senior citizens.">
+<meta name="theme-color" content="#1f3a23">
+<link rel="preload" as="image" href="img/logo-katte.png" fetchpriority="high">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Katte by Rasphera">
+<meta property="og:title" content="Learn and Volunteer at Katte"><meta property="og:description" content="Learn and volunteer at Katte, the neighbourhood community for senior citizens.">
+<meta property="og:image" content="img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* VOICE an invitation to young people: skip one weekend scroll, learn something real from someone who's done it for fifty years
+   IDEA two generations at one table, one teaching, one learning
+   PICTURE an elder and a student side by side, a ball of yarn passing between them
+   COLOUR Katte cream and banyan green, teal for the young learner, marigold accents
+   TYPE Fraunces + Atkinson Hyperlegible
+   LAYOUT hero, two paths (learn / volunteer), skills, form; stacked on phones */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin:0 auto}
+.two .card{padding:32px}.two .card h3{font-size:25px;margin-top:6px}
+.two ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.two li{padding-left:28px;position:relative;font-size:15px}.two li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.skills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:960px;margin:0 auto}
+.skills span{font:600 clamp(16px,1.8vw,22px) Fraunces,serif;color:#fbf6ea;border:2px solid rgba(251,246,234,.25);border-radius:999px;padding:10px 22px;transition:background .3s,transform .3s var(--ease)}
+.skills span:hover{background:#ffb65c;color:#3a2400;transform:translateY(-4px) rotate(-2deg)}
+.duo svg{width:100%;height:auto}
+.yarn{transform-box:fill-box;transform-origin:center;animation:yarn 4s ease-in-out infinite}
+@keyframes yarn{50%{transform:translateX(-60px) rotate(-200deg)}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="css/type.css">
+<link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<nav class="top" data-page=""></nav>
+<header class="pagehero"><div class="in">
+ <div><p class="kick rv">For students and young people</p><h1 class="split" style="margin-top:8px">Skip one weekend scroll. <em>Learn something real.</em></h1>
+  <p class="sub rv">Our elders have decades of skill in their hands. Come learn from them, or help us run a Katte and see the difference an afternoon makes.</p>
+  <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px" data-d="1"><a class="btn sun" href="#join" data-k="Learn">I want to learn</a><a class="btn ghost" href="#join" data-k="Volunteer">I want to volunteer</a></div></div>
+ <div class="duo rv" data-d="2" id="duo"></div>
+</div></header>
+<section class="band softband">
+ <div class="two">
+  <div class="card rv"><span class="planned">Small fee per session</span><h3>Learn from elders</h3><p>Small, friendly sessions where a Katte member teaches a skill they love. You learn; they're the expert in the room.</p><ul><li>Taught by our seniors, in their own way</li><li>Small groups, so there's time for questions</li><li>Your fee supports Katte</li></ul></div>
+  <div class="card rv" data-d="1"><span class="planned" style="background:#e4eedc;color:var(--g2)">Free</span><h3>Volunteer at Katte</h3><p>Help our hosts run Kattes: set up, play the games, chat, and help everyone have a good time. NSS volunteers welcome.</p><ul><li>Weekly or Big Katte days, whatever suits you</li><li>A short welcome session before you start</li><li>A letter confirming your hours</li></ul></div>
+ </div>
+</section>
+<section class="band green">
+ <div class="head"><p class="kick rv">What our elders could teach you</p><h2 class="h2 split" style="margin-top:8px">Skills you won't find in a tutorial.</h2></div>
+ <div class="skills rv"><span>Crochet</span><span>Home cooking</span><span>Spoken Kannada</span><span>Old songs</span><span>Rangoli</span><span>Letter writing</span><span>Gardening</span><span>Stories of old Bengaluru</span></div>
+ <p class="sub rv" style="text-align:center;margin:26px auto 0">The sessions depend on who's teaching. Tell us what you'd like to learn.</p>
+</section>
+<section class="band" id="join">
+ <div class="split2">
+  <div><p class="kick rv">Sign up</p><h2 class="h2 split" style="margin-top:8px">Pull up a chair.</h2><p class="sub rv">Tell us what you're interested in and we'll tell you when the next session or Katte near you is on.</p></div>
+  <form class="formcard rv" id="vf" novalidate>
+   <div style="display:grid;gap:8px"><span style="font-weight:700;font-size:15px">I want to</span><div class="chips" id="vk"><label><input type="radio" name="vk" value="Learn" checked><span>Learn a skill</span></label><label><input type="radio" name="vk" value="Volunteer"><span>Volunteer</span></label><label><input type="radio" name="vk" value="Both"><span>Both</span></label></div></div>
+   <div class="row2"><label class="f">Your name<input id="v-name" autocomplete="name"></label><label class="f">Phone or WhatsApp<input id="v-ph" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+   <div class="row2"><label class="f">College or work <span class="opt">(optional)</span><input id="v-col"></label><label class="f">Where you'd like to help<select id="v-area"><option>Koramangala</option><option>Malleshwaram</option><option>JP Nagar</option><option>Anywhere in Bengaluru</option></select></label></div>
+   <label class="f">What would you like to learn or help with? <span class="opt">(optional)</span><textarea id="v-msg"></textarea></label>
+   <p class="err" id="verr" role="alert"></p>
+   <button class="btn sun" type="submit">Sign me up</button>
+  </form>
+ </div>
+</section>
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script>
+{
+const {$,esc,wa,save}=K;
+$('#duo').innerHTML=`<figure class="sph r43"><img src="img/scenes/volunteer.jpg" srcset="img/scenes/volunteer-sm.jpg 720w, img/scenes/volunteer.jpg 1400w" sizes="(max-width:860px) 92vw, 560px" alt="A young volunteer laughing with two elders over a wooden building game" fetchpriority="high" decoding="async"><figcaption>An afternoon well spent</figcaption></figure>`;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(a){const r=$(`[name=vk][value="${a.dataset.k}"]`);if(r)r.checked=true;setTimeout(()=>$('#v-name').focus({preventScroll:true}),700)}});
+$('#vf').addEventListener('submit',async e=>{e.preventDefault();const r={kind:$('[name=vk]:checked').value,name:$('#v-name').value.trim(),phone:$('#v-ph').value.trim(),college:$('#v-col').value.trim(),area:$('#v-area').value,msg:$('#v-msg').value.trim()};
+ if(!r.name||r.phone.replace(/\D/g,'').length<10){$('#verr').textContent='Please add your name and a 10-digit phone number.';return}
+ const ok=await save('volunteers',r);
+ $('#vf').innerHTML=`<div class="done"><div class="tick">${KART.ic('hands',38)}</div><h3>Welcome, ${esc(r.name)}</h3><p>${ok?'You\'re on our list.':'One more tap to send it.'} We'll tell you about the next session at Katte ${esc(r.area)}.</p><a class="btn" target="_blank" rel="noopener" href="${wa(`Namaskara! I'd like to ${r.kind==='Both'?'learn and volunteer':r.kind.toLowerCase()} at Katte ${r.area}.\nName: ${r.name}\nPhone: ${r.phone}${r.college?'\nCollege/work: '+r.college:''}${r.msg?'\n'+r.msg:''}`)}">Send on WhatsApp</a></div>`});
+K.watch();
+}
+</script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+</body></html>
